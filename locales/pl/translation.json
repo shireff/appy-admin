@@ -1,0 +1,83 @@
+{
+  "Sign in": "Zaloguj się",
+  "( Admin )": "( Admin )",
+
+  "Welcome": "Witamy",
+  "to": "do",
+
+  "Password": "Hasło",
+  "Enter your password": "Wpisz swoje hasło",
+  "Login": "Zaloguj się",
+
+  "Management": "Zarządzanie",
+
+  "Businesses": "Firmy",
+  "Users": "Użytkownicy",
+  "Activities": "Działania",
+  "Contact Form": "Formularz kontaktowy",
+  "Country": "Kraj",
+  "City": "Miasto",
+
+  "All": "wszystko",
+  "Approved": "Zatwierdzone",
+  "Not Approved": "Niezatwierdzone",
+  "List of businesses": "Lista firm",
+  "Total": "Razem",
+  "Change view to": "Zmień widok na",
+  "Search business...": "Wyszukaj firmę...",
+  "The business was successfully approved!": "Firma została pomyślnie zatwierdzona!",
+  "Reject": "Odrzuć",
+  "Approve": "Zatwierdź",
+  "booked": "zarezerwowane",
+  "customers": "klienci",
+  "activities": "działania",
+  "List of users": "Lista użytkowników",
+  "Search users...": "Wyszukaj użytkowników...",
+  "Ops, no data": "Ops, brak danych",
+
+  "Activity successfully created!": "Aktywność została pomyślnie utworzona!",
+  "+ Add new Activity": "+ Dodaj nową aktywność",
+  "List of activities": "Lista działań",
+  "Add new Activity": "Dodaj nową aktywność",
+  "+ Add photo": "+ Dodaj zdjęcie",
+  "Activity photo": "Zdjęcie z aktywności",
+  "Name en": "Nazwa en",
+  "Enter your name": "Wpisz swoje imię",
+  "Name pl": "Nazwa pl",
+
+  "List of Contact Form": "Lista formularzy kontaktowych",
+  "Email": "E-mail",
+  "Subject": "Temat",
+  "Message": "Wiadomość",
+
+  "+ Add new Country": "+ Dodaj nowy kraj",
+  "List of Country": "Lista krajów",
+  "Name": "Nazwa",
+  "currency": "waluta",
+  "Country added successfully!": "Kraj dodany pomyślnie!",
+  "ops, something is wrong": "ops, coś jest nie tak",
+  "Enter country name": "Wpisz nazwę kraju",
+  "Currency": "Waluta",
+  "Enter currency": "Wprowadź walutę",
+  "Submit": "Prześlij",
+  "Geolocation is not supported by this browser.": "Ta przeglądarka nie obsługuje geolokalizacji.",
+  "Address not found": "Nie znaleziono adresu",
+  "Loading...": "Ładowanie...",
+  "Error loading Google Maps": "Błąd ładowania Map Google",
+
+  "+ Add new City": "+ Dodaj nowe miasto",
+  "List of City": "Lista miast",
+  "City add sucuss": "Miasto dodaje sukces",
+  "Selct country": "Wybierz kraj",
+
+  "Please enter a valid email or phone number": "Wprowadź prawidłowy adres e-mail lub numer telefonu",
+  "Email cannot be empty": "E-mail nie może być pusty",
+  "Password must be at least 8 characters": "Hasło musi mieć co najmniej 8 znaków",
+  "Password is required": "Hasło jest wymagane",
+
+  "lanes, tables, etc...": "tory, stoły, itp...",
+  "Label Name en": "Nazwa Etykiety en",
+  "Label Name pl": "Nazwa Etykiety pl",
+
+  "Language": "Język"
+}

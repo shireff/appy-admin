@@ -1,0 +1,83 @@
+{
+  "Sign in": "Sign in",
+  "( Admin )": "( Admin )",
+
+  "Welcome": "Welcome",
+  "to": "to",
+
+  "Password": "Password",
+  "Enter your password": "Enter your password",
+  "Login": "Login",
+
+  "Management": "Management",
+
+  "Businesses": "Businesses",
+  "Users": "Users",
+  "Activities": "Activities",
+  "Contact Form": "Contact Form",
+  "Country": "Country",
+  "City": "City",
+
+  "All": "All",
+  "Approved": "Approved",
+  "Not Approved": "Not Approved",
+  "List of businesses": "List of businesses",
+  "Total": "Total",
+  "Change view to": "Change view to",
+  "Search business...": "Search business...",
+  "The business was successfully approved!": "The business was successfully approved!",
+  "Reject": "Reject",
+  "Approve": "Approve",
+  "booked": "booked",
+  "customers": "customers",
+  "activities": "activities",
+  "List of users": "List of users",
+  "Search users...": "Search users...",
+  "Ops, no data": "Ops, no data",
+
+  "Activity successfully created!": "Activity successfully created!",
+  "+ Add new Activity": "+ Add new Activity",
+  "List of activities": "List of activities",
+  "Add new Activity": "Add new Activity",
+  "+ Add photo": "+ Add photo",
+  "Activity photo": "Activity photo",
+  "Name en": "Name en",
+  "Enter your name": "Enter your name",
+  "Name pl": "Name pl",
+
+  "List of Contact Form": "List of Contact Form",
+  "Email": "Email",
+  "Subject": "Subject",
+  "Message": "Message",
+
+  "+ Add new Country": "+ Add new Country",
+  "List of Country": "List of Country",
+  "Name": "Name",
+  "currency": "currency",
+  "Country added successfully!": "Country added successfully!",
+  "ops, something is wrong": "ops, something is wrong",
+  "Enter country name": "Enter country name",
+  "Currency": "Currency",
+  "Enter currency": "Enter currency",
+  "Submit": "Submit",
+  "Geolocation is not supported by this browser.": "Geolocation is not supported by this browser.",
+  "Address not found": "Address not found",
+  "Loading...": "Loading...",
+  "Error loading Google Maps": "Error loading Google Maps",
+
+  "+ Add new City": "+ Add new City",
+  "List of City": "List of City",
+  "City add sucuss": "City add sucuss",
+  "Selct country": "Selct country",
+
+  "Please enter a valid email or phone number": "Please enter a valid email or phone number",
+  "Email cannot be empty": "Email cannot be empty",
+  "Password must be at least 8 characters": "Password must be at least 8 characters",
+  "Password is required": "Password is required",
+
+  "lanes, tables, etc...": "lanes, tables, etc...",
+  "Label Name en": "Label Name en",
+  "Label Name pl": "Label Name pl",
+
+  "Language": "Language"
+}
