@@ -1,7 +1,10 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const Country = () => {
-  return <div>Country</div>;
+  const { t } = useTranslation();
+
+  return <div>{t("Country")}</div>;
 };
 
 export default Country;

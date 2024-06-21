@@ -1,7 +1,10 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
-const index = () => {
-  return <div>businesses</div>;
+const HomePage = () => {
+  const { t } = useTranslation();
+
+  return <div>{t("Businesses")}</div>;
 };
 
-export default index;
+export default HomePage;

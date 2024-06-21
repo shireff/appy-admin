@@ -10,9 +10,11 @@ import { LOGIN_FORM } from "../data";
 import InputErrorMsg from "./../components/ui/InputErrorMsg";
 import toast from "react-hot-toast";
 import { AuthContext } from "../context/context";
-// import useAuth from "./../components/auth/useAuth";
+import { useTranslation } from "react-i18next";
 
 const Login = () => {
+  const { t } = useTranslation();
+
   const { login } = useContext(AuthContext);
   const {
     register,
@@ -98,7 +100,7 @@ const Login = () => {
                   className="flex flex-col gap-y-4"
                 >
                   {renderInputLogin}
-                  <Button>Login</Button>
+                  <Button>{t("Login")}</Button>
                 </form>
               </div>
             </div>

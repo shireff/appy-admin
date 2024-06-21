@@ -1,8 +1,11 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/context";
 import Button from "./ui/Button";
+import { useTranslation } from "react-i18next";
 
 const ProfileDropdown = ({ handleLogout }) => {
+  const { t } = useTranslation();
+
   const [isOpen, setIsOpen] = useState(false);
   const { userName, setUserName } = useContext(AuthContext);
 
@@ -29,9 +32,11 @@ const ProfileDropdown = ({ handleLogout }) => {
           onClick={toggleDropdown}
         >
           <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center mr-2">
-            <span className="text-black font-bold">MR</span>
+            <span className="text-black font-bold">{t("MR")}</span>
           </div>
-          <span className="mr-2 text-lg ">{userName || "Profile"}</span>
+          <span className="mr-2 text-lg ">
+            {t(`${userName}`) || t("Profile")}
+          </span>
           <svg
             className="h-5 w-5"
             xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +70,7 @@ const ProfileDropdown = ({ handleLogout }) => {
               role="menuitem"
               id="menu-item-0"
             >
-              Logout
+              {t("Logout")}
             </Button>
           </div>
         </div>

@@ -1,9 +1,8 @@
 import React, { useContext } from "react";
-
-import i18n from "../Lang";
 import { AuthContext } from "../../context/context";
 import ProfileDropdown from "../ProfileDropdown ";
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 const NavClass =
   "block py-2 pr-4 pl-3 rounded bg-primary-700 lg:bg-transparent lg:text-primary-700 lg:p-0";
 const Navbar = () => {
@@ -12,9 +11,13 @@ const Navbar = () => {
   const handleLogout = () => {
     logout();
   };
+
+  const { i18n, t } = useTranslation();
+
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
   };
+
   return (
     <header className="border-b border-[#f2751a]">
       <nav className="bg-white border-gray-200 px-4 lg:px-6 py-2.5">
@@ -41,11 +44,12 @@ const Navbar = () => {
           </a>
           <div className="flex items-center lg:order-2">
             <select
+              className="p-2 rounded-sm"
               onChange={(e) => changeLanguage(e.target.value)}
-              defaultValue="en"
+              defaultValue={i18n.language}
             >
-              <option value="en">English</option>
-              <option value="es">Español</option>
+              <option value="en">EN</option>
+              <option value="pl">PL</option>
             </select>
             <ProfileDropdown handleLogout={handleLogout} />
             <button
@@ -89,32 +93,35 @@ const Navbar = () => {
             <ul className="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
               <li>
                 <NavLink to="/" className={NavClass} aria-current="page">
-                  Businesses
+                  {t("Businesses")}
                 </NavLink>
+                {/* <NavLink to="/" className={NavClass} aria-current="page">
+                  Businesses
+                </NavLink> */}
               </li>
               <li>
                 <NavLink to="users" className={NavClass}>
-                  Users
+                  {t("Users")}
                 </NavLink>
               </li>
               <li>
                 <NavLink to="activities" className={NavClass}>
-                  Activities
+                  {t("Activities")}
                 </NavLink>
               </li>
               <li>
                 <NavLink to="contactForm" className={NavClass}>
-                  Contact Form
+                  {t("Contact Form")}
                 </NavLink>
               </li>
               <li>
                 <NavLink to="country" className={NavClass}>
-                  Country
+                  {t("Country")}
                 </NavLink>
               </li>
               <li>
                 <NavLink to="city" className={NavClass}>
-                  City
+                  {t("City")}
                 </NavLink>
               </li>
             </ul>
