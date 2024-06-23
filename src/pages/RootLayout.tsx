@@ -8,7 +8,9 @@ const RootLayout = () => {
   return (
     <>
       {!isLoginPage && <Navbar />}
-      <Outlet />
+      <div className="container">
+        <Outlet />
+      </div>
     </>
   );
 };

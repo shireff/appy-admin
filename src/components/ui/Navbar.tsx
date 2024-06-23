@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import { AuthContext } from "../../context/context";
 import ProfileDropdown from "../ProfileDropdown ";
 import { NavLink } from "react-router-dom";
@@ -7,6 +7,13 @@ const NavClass =
   "block py-2 pr-4 pl-3 rounded bg-primary-700 lg:bg-transparent lg:text-primary-700 lg:p-0";
 const Navbar = () => {
   const { logout } = useContext(AuthContext);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
 
   const handleLogout = () => {
     logout();
@@ -22,7 +29,7 @@ const Navbar = () => {
     <header className="border-b border-[#f2751a]">
       <nav className="bg-white border-gray-200 px-4 lg:px-6 py-2.5">
         <div className="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
-          <a href="https://flowbite.com" className="flex items-center">
+          <NavLink to="/" className="flex items-center">
             <span className="self-center text-xl font-semibold whitespace-nowrap">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -41,7 +48,7 @@ const Navbar = () => {
                 ></path>
               </svg>
             </span>
-          </a>
+          </NavLink>
           <div className="flex items-center lg:order-2">
             <select
               className="p-2 rounded-sm"
@@ -57,11 +64,12 @@ const Navbar = () => {
               type="button"
               className="inline-flex items-center p-2 ml-1 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200"
               aria-controls="mobile-menu-2"
-              aria-expanded="false"
+              aria-expanded={isMenuOpen}
+              onClick={toggleMenu}
             >
               <span className="sr-only">Open main menu</span>
               <svg
-                className="w-6 h-6"
+                className={`w-6 h-6 ${isMenuOpen ? "hidden" : "block"}`}
                 fill="currentColor"
                 viewBox="0 0 20 20"
                 xmlns="http://www.w3.org/2000/svg"
@@ -73,7 +81,7 @@ const Navbar = () => {
                 ></path>
               </svg>
               <svg
-                className="hidden w-6 h-6"
+                className={`w-6 h-6 ${isMenuOpen ? "block" : "hidden"}`}
                 fill="currentColor"
                 viewBox="0 0 20 20"
                 xmlns="http://www.w3.org/2000/svg"
@@ -87,6 +95,75 @@ const Navbar = () => {
             </button>
           </div>
           <div
+            className={`${
+              isMenuOpen ? "block" : "hidden"
+            } justify-between items-center w-full lg:flex lg:w-auto lg:order-1`}
+            id="mobile-menu-2"
+          >
+            <ul className="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
+              <li>
+                <NavLink
+                  onClick={closeMenu}
+                  to="/"
+                  className={NavClass}
+                  aria-current="page"
+                >
+                  {t("Businesses")}
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  onClick={closeMenu}
+                  to="users"
+                  className={NavClass}
+                  aria-current="page"
+                >
+                  {t("Users")}
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  onClick={closeMenu}
+                  to="activities"
+                  className={NavClass}
+                  aria-current="page"
+                >
+                  {t("Activities")}
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  onClick={closeMenu}
+                  to="contactForm"
+                  className={NavClass}
+                  aria-current="page"
+                >
+                  {t("Contact Form")}
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  onClick={closeMenu}
+                  to="country"
+                  className={NavClass}
+                  aria-current="page"
+                >
+                  {t("Country")}
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  onClick={closeMenu}
+                  to="city"
+                  className={NavClass}
+                  aria-current="page"
+                >
+                  {t("City")}
+                </NavLink>
+              </li>
+            </ul>
+          </div>
+          {/* <div
             className="hidden justify-between items-center w-full lg:flex lg:w-auto lg:order-1"
             id="mobile-menu-2"
           >
@@ -95,37 +172,42 @@ const Navbar = () => {
                 <NavLink to="/" className={NavClass} aria-current="page">
                   {t("Businesses")}
                 </NavLink>
-                {/* <NavLink to="/" className={NavClass} aria-current="page">
-                  Businesses
-                </NavLink> */}
               </li>
               <li>
-                <NavLink to="users" className={NavClass}>
+                <NavLink to="users" className={NavClass} aria-current="page">
                   {t("Users")}
                 </NavLink>
               </li>
               <li>
-                <NavLink to="activities" className={NavClass}>
+                <NavLink
+                  to="activities"
+                  className={NavClass}
+                  aria-current="page"
+                >
                   {t("Activities")}
                 </NavLink>
               </li>
               <li>
-                <NavLink to="contactForm" className={NavClass}>
+                <NavLink
+                  to="contactForm"
+                  className={NavClass}
+                  aria-current="page"
+                >
                   {t("Contact Form")}
                 </NavLink>
               </li>
               <li>
-                <NavLink to="country" className={NavClass}>
+                <NavLink to="country" className={NavClass} aria-current="page">
                   {t("Country")}
                 </NavLink>
               </li>
               <li>
-                <NavLink to="city" className={NavClass}>
+                <NavLink to="city" className={NavClass} aria-current="page">
                   {t("City")}
                 </NavLink>
               </li>
             </ul>
-          </div>
+          </div> */}
         </div>
       </nav>
     </header>

@@ -34,7 +34,7 @@ const ProfileDropdown = ({ handleLogout }) => {
           <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center mr-2">
             <span className="text-black font-bold">{t("MR")}</span>
           </div>
-          <span className="mr-2 text-lg ">
+          <span className="mr-2 text-lg">
             {t(`${userName}`) || t("Profile")}
           </span>
           <svg

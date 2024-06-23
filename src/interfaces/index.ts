@@ -23,3 +23,21 @@ export interface ILoginInput {
     pattern?: RegExp;
   };
 }
+
+export interface IUser {
+  _id: number;
+  name: string;
+  email: string;
+  phoneNumber: string;
+  profilePictureUrl?: string;
+}
+
+export interface IActivity {
+  _id: number;
+  localizedName: {
+    en: string;
+    pl: string;
+  };
+  logoPictureUrl: string;
+  image?: File;
+}
