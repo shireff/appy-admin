@@ -3,46 +3,38 @@ import { useTranslation } from "react-i18next";
 import axiosInstance from "../config/axios.config";
 import { API } from "../endpoints/EndPoints";
 import { getCookie } from "../hooks/useGetCookie";
-import { useSpring, animated } from "@react-spring/web";
+import { IBusinesses } from "../interfaces/index";
 import Skeleton from "@mui/material/Skeleton";
 import Modal from "../components/ui/Modal";
 import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
-// import Box from "@mui/material/Box";
-// import Button from "@mui/material/Button";
-
-interface IData {
-  bookingsCount: number;
-  claimed: boolean;
-  isApproved: boolean;
-  isRecommended: boolean;
-  name: string;
-  serviceProviderBranch: {
-    createdAt: string;
-    name: string;
-    pics: string[];
-  };
-  serviceProviderBranchActivitiesCount: number;
-  _id: string;
-  image?: File[];
-}
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faSearch } from "@fortawesome/free-solid-svg-icons";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 
 const HomePage = () => {
   const { t } = useTranslation();
-  const [businesses, setBusinesses] = useState<IData[]>([]);
+  const [businesses, setBusinesses] = useState<IBusinesses[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [selectedImages, setSelectedImages] = useState<string[]>([]);
-  const [currentImageIndex, setCurrentImageIndex] = useState<number>(0);
-  const [animationDirection, setAnimationDirection] = useState<string>("");
-  const [openModal, setOpenModal] = useState<boolean>(false);
-  const [modalContent, setModalContent] = useState<string>("");
+  // ** Image Viewer
+  const [selectedImages, setSelectedImages] = useState<{ src: string }[]>([]);
+  const [openModal, setIsOpen] = useState(false);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  // const [modalContent, setModalContent] = useState<string>("");
   // ** Modals
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [selectedBusiness, setSelectedBusiness] = useState<IData | null>(null);
-
+  const [selectedBusiness, setSelectedBusiness] = useState<IBusinesses | null>(
+    null
+  );
+  // ** Search
+  const [searchInput, setSearchInput] = useState<string>("");
+  const [filteredBusinesses, setFilteredBusinesses] = useState<IBusinesses[]>(
+    []
+  );
   useEffect(() => {
     const fetchBusinessData = async () => {
       const accessToken = getCookie("accessToken");
@@ -60,6 +52,8 @@ const HomePage = () => {
           params: params,
         });
         setBusinesses(data.data);
+        setFilteredBusinesses(data.data);
+
         setIsLoading(false);
       } catch (error) {
         setError(error);
@@ -67,58 +61,19 @@ const HomePage = () => {
       }
     };
     fetchBusinessData();
-  }, []);
+  }, [getCookie, axiosInstance, API.BUSINESS]);
 
-  const handleImageClick = (images: string[], index: number) => {
-    setSelectedImages(images);
-    setCurrentImageIndex(index);
-  };
-
-  const closeImgModal = () => {
-    setSelectedImages([]);
-    setCurrentImageIndex(0);
-    setOpenModal(false);
-  };
-
-  const showNextImage = () => {
-    setAnimationDirection("next");
-    setCurrentImageIndex(
-      (prevIndex) => (prevIndex + 1) % selectedImages.length
-    );
-  };
-
-  const showPreviousImage = () => {
-    setAnimationDirection("prev");
-    setCurrentImageIndex(
-      (prevIndex) =>
-        (prevIndex - 1 + selectedImages.length) % selectedImages.length
-    );
-  };
-
-  const animationProps = useSpring({
-    from: {
-      opacity: 0,
-      transform:
-        animationDirection === "next"
-          ? "translateX(100%)"
-          : "translateX(-100%)",
-    },
-    to: { opacity: 1, transform: "translateX(0)" },
-    reset: true,
-    reverse: animationDirection === "prev",
-  });
-
-  const handleView = (business: IData) => {
+  const handleView = (business: IBusinesses) => {
     setSelectedBusiness(business);
     setIsViewModalOpen(true);
   };
 
-  const handleEdit = (business: IData) => {
+  const handleEdit = (business: IBusinesses) => {
     setSelectedBusiness(business);
     setIsEditModalOpen(true);
   };
 
-  const handleDelete = (business: IData) => {
+  const handleDelete = (business: IBusinesses) => {
     setSelectedBusiness(business);
     setIsDeleteModalOpen(true);
   };
@@ -204,146 +159,217 @@ const HomePage = () => {
     // }
   };
 
-  const skeletonCount = businesses.length || 15;
+  useEffect(() => {
+    handleSearch();
+  }, [searchInput, businesses]);
 
+  const handleSearch = () => {
+    if (searchInput === "") {
+      setFilteredBusinesses(businesses);
+    } else {
+      const filtered = businesses.filter((business) => {
+        const nameMatch = business.name
+          .toLowerCase()
+          .includes(searchInput.toLowerCase());
+        const approvalMatch =
+          searchInput.toLowerCase() === "approved" && business.isApproved;
+        const unapprovalMatch =
+          searchInput.toLowerCase() === "not approved" && !business.isApproved;
+        return nameMatch || approvalMatch || unapprovalMatch;
+      });
+      setFilteredBusinesses(filtered);
+    }
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchInput(e.target.value);
+  };
+
+  const handleFilter = (filter: string) => {
+    if (filter === "all") {
+      setFilteredBusinesses(businesses);
+    } else if (filter === "approved") {
+      setFilteredBusinesses(
+        businesses.filter((business) => business.isApproved)
+      );
+    } else if (filter === "unapproved") {
+      setFilteredBusinesses(
+        businesses.filter((business) => !business.isApproved)
+      );
+    }
+  };
+
+  const handleImageClick = (pics: string[], index: number) => {
+    setSelectedImages(pics.map((pic) => ({ src: pic })));
+    setPhotoIndex(index);
+    setIsOpen(true);
+  };
+
+  const skeletonCount = businesses.length || 15;
   return (
     <div className="p-4">
-      <h1 className="text-2xl font-bold mb-4">{t("Businesses")}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold mb-4">{t("Businesses")}</h1>
+        <h1 className="text-2xl font-bold mb-4">
+          {t("Razem")}:{" "}
+          <span className="text-[#f2751a]">{businesses.length}</span>
+        </h1>
+      </div>
+      <div className="flex flex-col lg:justify-between md:flex-row md:flex-wrap md:justify-center items-center mb-4">
+        <div className="flex flex-wrap justify-center space-x-2 mb-4 md:mb-0">
+          <div className="px-4 py-2 rounded">{t("Change view to:")}</div>
+          <button
+            className="bg-gray-200 px-4 py-2 rounded"
+            onClick={() => handleFilter("all")}
+          >
+            {t("All")}
+          </button>
+          <button
+            className="bg-gray-200 px-4 py-2 rounded"
+            onClick={() => handleFilter("approved")}
+          >
+            {t("Approved")}
+          </button>
+          <button
+            className="bg-gray-200 px-4 py-2 rounded"
+            onClick={() => handleFilter("unapproved")}
+          >
+            {t("Unapproved")}
+          </button>
+        </div>
+        <div className="relative w-full sm:w-full md:w-full lg:w-[50%] mt-3 md:mt-0 lg:ml-8">
+          <input
+            type="text"
+            placeholder="Search..."
+            value={searchInput}
+            onChange={handleInputChange}
+            className="p-2 border rounded w-full"
+          />
+          <button className="absolute right-2 top-2 text-orange-500">
+            <FontAwesomeIcon icon={faSearch} />
+          </button>
+        </div>
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {isLoading
-          ? [...Array(skeletonCount)].map((_, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-lg shadow-md overflow-hidden p-4"
-              >
-                <Skeleton
-                  variant="rectangular"
-                  width="100%"
-                  height="50%"
-                  className="mb-4"
+        {isLoading ? (
+          [...Array(skeletonCount)].map((_, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-lg shadow-md overflow-hidden p-4"
+            >
+              <Skeleton
+                variant="rectangular"
+                width="100%"
+                height="50%"
+                className="mb-4"
+              />
+              <div className="flex flex-col justify-between w-full">
+                <Skeleton variant="text" width="60%" className="mb-2" />
+                <Skeleton variant="text" width="80%" className="mb-2" />
+                <Skeleton variant="text" width="40%" className="mb-2" />
+              </div>
+              <div className="flex justify-between mt-4">
+                <Skeleton variant="text" width="30%" className="mb-2" />
+                <Skeleton variant="text" width="30%" className="mb-2" />
+                <Skeleton variant="text" width="30%" className="mb-2" />
+              </div>
+            </div>
+          ))
+        ) : filteredBusinesses.length === 0 ? (
+          <div className="text-center text-gray-500 mt-4">
+            {t("No unapproved businesses found.")}
+          </div>
+        ) : (
+          filteredBusinesses.map((business) => (
+            <div
+              key={business._id}
+              className="bg-white rounded-lg shadow-md overflow-hidden"
+            >
+              {business.serviceProviderBranch.pics.length > 0 && (
+                <img
+                  src={business.serviceProviderBranch.pics[0]}
+                  alt={`${business.name} pic`}
+                  className="w-full h-1/2 object-cover cursor-pointer"
+                  onClick={() =>
+                    handleImageClick(business.serviceProviderBranch.pics, 0)
+                  }
                 />
-                <div className="flex flex-col justify-between w-full">
-                  <Skeleton variant="text" width="60%" className="mb-2" />
-                  <Skeleton variant="text" width="80%" className="mb-2" />
-                  <Skeleton variant="text" width="40%" className="mb-2" />
-                </div>
+              )}
+              <div className="p-4">
+                <h2 className="text-xl font-bold">{business.name}</h2>
+                <span
+                  className={`inline-block px-2 py-1 mt-2 text-sm font-semibold rounded-full ${
+                    business.isApproved
+                      ? "bg-green-100 text-green-800"
+                      : "bg-red-100 text-red-800"
+                  }`}
+                >
+                  {business.isApproved ? t("Approved") : t("Not Approved")}
+                </span>
                 <div className="flex justify-between mt-4">
-                  <Skeleton variant="text" width="30%" className="mb-2" />
-                  <Skeleton variant="text" width="30%" className="mb-2" />
-                  <Skeleton variant="text" width="30%" className="mb-2" />
+                  <div className="text-center">
+                    <p className="text-2xl font-bold">
+                      {business.bookingsCount}
+                    </p>
+                    <p className="text-sm text-gray-600">
+                      {t("zarezerwowane")}
+                    </p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-2xl font-bold">
+                      {business.claimed ? 1 : 0}
+                    </p>
+                    <p className="text-sm text-gray-600">{t("klienci")}</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-2xl font-bold">
+                      {business.serviceProviderBranchActivitiesCount}
+                    </p>
+                    <p className="text-sm text-gray-600">{t("działania")}</p>
+                  </div>
                 </div>
-              </div>
-            ))
-          : businesses.map((business) => (
-              <div
-                key={business._id}
-                className="bg-white rounded-lg shadow-md overflow-hidden"
-              >
-                {business.serviceProviderBranch.pics.length > 0 && (
-                  <img
-                    src={business.serviceProviderBranch.pics[0]}
-                    alt={`${business.name} pic`}
-                    className="w-full h-1/2 object-cover cursor-pointer"
-                    onClick={() =>
-                      handleImageClick(business.serviceProviderBranch.pics, 0)
-                    }
-                  />
-                )}
-                <div className="p-4">
-                  <h2 className="text-xl font-bold">{business.name}</h2>
-                  <span
-                    className={`inline-block px-2 py-1 mt-2 text-sm font-semibold rounded-full ${
-                      business.isApproved
-                        ? "bg-green-100 text-green-800"
-                        : "bg-red-100 text-red-800"
-                    }`}
+                <p className="text-sm text-gray-600 mt-4">
+                  {t("created on the")}{" "}
+                  {new Date(
+                    business.serviceProviderBranch.createdAt
+                  ).toLocaleDateString()}
+                </p>
+                <div className="flex justify-between space-x-2 mt-2 sm:pb-10 lg:pb-10 font-semibold">
+                  <button
+                    className="w-full text-blue-500 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 p-3"
+                    onClick={() => handleView(business)}
                   >
-                    {business.isApproved ? t("Approved") : t("Not Approved")}
-                  </span>
-                  <div className="flex justify-between mt-4">
-                    <div className="text-center">
-                      <p className="text-2xl font-bold">
-                        {business.bookingsCount}
-                      </p>
-                      <p className="text-sm text-gray-600">
-                        {t("zarezerwowane")}
-                      </p>
-                    </div>
-                    <div className="text-center">
-                      <p className="text-2xl font-bold">
-                        {business.claimed ? 1 : 0}
-                      </p>
-                      <p className="text-sm text-gray-600">{t("klienci")}</p>
-                    </div>
-                    <div className="text-center">
-                      <p className="text-2xl font-bold">
-                        {business.serviceProviderBranchActivitiesCount}
-                      </p>
-                      <p className="text-sm text-gray-600">{t("działania")}</p>
-                    </div>
-                  </div>
-                  <p className="text-sm text-gray-600 mt-4">
-                    {t("created on the")}{" "}
-                    {new Date(
-                      business.serviceProviderBranch.createdAt
-                    ).toLocaleDateString()}
-                  </p>
-                  <div className="flex justify-between space-x-2 mt-2 font-semibold">
-                    <button
-                      className="w-full text-blue-500 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 p-3"
-                      onClick={() => handleView(business)}
-                    >
-                      {t("View")}
-                    </button>
-                    <button
-                      className="w-full text-green-500 hover:text-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 p-3"
-                      onClick={() => handleEdit(business)}
-                    >
-                      {t("Edit")}
-                    </button>
-                    <button
-                      className="w-full text-red-500 hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 p-3 flex items-center justify-center"
-                      onClick={() => handleDelete(business)}
-                    >
-                      <span className="mr-1">×</span> {t("Delete")}
-                    </button>
-                  </div>
+                    {t("View")}
+                  </button>
+                  <button
+                    className="w-full text-green-500 hover:text-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 p-3"
+                    onClick={() => handleEdit(business)}
+                  >
+                    {t("Edit")}
+                  </button>
+                  <button
+                    className="w-full text-red-500 hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 p-3 flex items-center justify-center"
+                    onClick={() => handleDelete(business)}
+                  >
+                    <span className="mr-1">×</span> {t("Delete")}
+                  </button>
                 </div>
               </div>
-            ))}
+            </div>
+          ))
+        )}
       </div>
 
-      {selectedImages.length > 0 && (
-        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
-          <div className="relative">
-            <animated.img
-              src={selectedImages[currentImageIndex]}
-              alt="Selected"
-              className="max-w-full max-h-full rounded-lg"
-              style={animationProps}
-            />
-            <button
-              className="absolute top-2 right-2 text-white text-2xl"
-              onClick={closeImgModal}
-            >
-              ×
-            </button>
-            <button
-              className="absolute left-2 top-1/2 transform -translate-y-1/2 text-white text-2xl"
-              onClick={showPreviousImage}
-            >
-              ←
-            </button>
-            <button
-              className="absolute right-2 top-1/2 transform -translate-y-1/2 text-white text-2xl"
-              onClick={showNextImage}
-            >
-              →
-            </button>
-          </div>
-        </div>
+      {openModal && (
+        <Lightbox
+          open={openModal}
+          close={() => setIsOpen(false)}
+          slides={selectedImages}
+          index={photoIndex}
+          on={{ view: ({ index }) => setPhotoIndex(index) }}
+        />
       )}
-
+      {/* View Modal */}
       {isViewModalOpen && selectedBusiness && (
         <Modal
           isOpen={isViewModalOpen}
@@ -371,7 +397,6 @@ const HomePage = () => {
           </form>
         </Modal>
       )}
-
       {/* Edit Modal */}
       {isEditModalOpen && selectedBusiness && (
         <Modal
@@ -547,7 +572,6 @@ const HomePage = () => {
           </form>
         </Modal>
       )}
-
       {/* Delete Modal */}
       {isDeleteModalOpen && selectedBusiness && (
         <Modal

@@ -82,7 +82,6 @@ const responseInterceptor = instance.interceptors.response.use(
       try {
         const newToken = await authService.refreshToken();
 
-        // Add the new token to the Authorization header
         instance.defaults.headers.common['Authorization'] = `Bearer ${newToken}`;
         axios.interceptors.response.eject(responseInterceptor);
 

@@ -24,3 +24,5 @@ export const API = {
   NEW_CITIES: "/area/cities",
   CITIES: "/area/cities/user",
 };
+
+export const MAPAPI = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;

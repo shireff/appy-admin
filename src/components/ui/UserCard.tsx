@@ -65,6 +65,7 @@ const UserCard = ({ user }: { user: IUser }) => {
       <div
         ref={ref}
         className="flex items-center mb-4 p-4 border border-gray-300 rounded-lg"
+        data-aos="fade-up"
       >
         {inView && (
           <>

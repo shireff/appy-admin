@@ -5,10 +5,14 @@ import { getCookie } from "../hooks/useGetCookie";
 import UserCard from "../components/ui/UserCard";
 import { IUser } from "./../interfaces/index";
 import Skeleton from "@mui/material/Skeleton";
+import Input from "../components/ui/Input";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 const Users = () => {
   const [users, setUsers] = useState<IUser[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [searchInput, setSearchInput] = useState("");
 
   useEffect(() => {
     const fetchData = async () => {
@@ -31,8 +35,24 @@ const Users = () => {
     };
 
     fetchData();
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
   }, []);
 
+  const filteredUsers = users.filter((user) => {
+    const name = user.name?.toLowerCase() || "";
+    const email = user.email?.toLowerCase() || "";
+    const phoneNumber = user.phoneNumber?.toLowerCase() || "";
+    const search = searchInput.toLowerCase();
+
+    return (
+      name.includes(search) ||
+      email.includes(search) ||
+      phoneNumber.includes(search)
+    );
+  });
   const skeletonCount = users.length || 15;
 
   return (
@@ -42,6 +62,15 @@ const Users = () => {
         <div className="text-lg font-bold">
           Razem: <h2 className="text-[#f2751a]">{users.length}</h2>
         </div>
+      </div>
+      <div className="mb-4">
+        <Input
+          type="text"
+          value={searchInput}
+          onChange={(e) => setSearchInput(e.target.value)}
+          placeholder="Search users by name, email, or phone number"
+          className="w-full p-2 border border-gray-300 rounded-lg"
+        />
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {isLoading
@@ -58,7 +87,9 @@ const Users = () => {
                 </div>
               </div>
             ))
-          : users.map((user) => <UserCard key={user._id} user={user} />)}
+          : filteredUsers.map((user) => (
+              <UserCard key={user._id} user={user} />
+            ))}
       </div>
     </>
   );

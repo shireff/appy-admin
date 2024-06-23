@@ -3,13 +3,17 @@ import { useTranslation } from "react-i18next";
 import axiosInstance from "./../config/axios.config";
 import { API } from "../endpoints/EndPoints";
 import { getCookie } from "../hooks/useGetCookie";
-import { IActivity } from "./../interfaces/index";
+import { IActivity, IActivityPayload } from "./../interfaces/index";
 import Skeleton from "@mui/material/Skeleton";
 import { getInitials } from "../hooks/useGetInitials";
 import { useInView } from "react-intersection-observer";
 import Modal from "./../components/ui/Modal";
 import Button from "./../components/ui/Button";
 import Input from "./../components/ui/Input";
+import axios, { CancelTokenSource } from "axios";
+import { toast } from "react-hot-toast";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 const Activities = () => {
   const [activitiey, setActivitiey] = useState<IActivity[]>([]);
@@ -20,11 +24,18 @@ const Activities = () => {
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [image, setImage] = useState<File | null>(null);
-  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  // ** Add Activity
   const [activityNameEn, setActivityNameEn] = useState("");
   const [activityNamePl, setActivityNamePl] = useState("");
+  const [image, setImage] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [isAddedNew, setIsAddedNew] = useState(false);
+  const [isComingSoon, setIsComingSoon] = useState(false);
+  const [isStarred, setIsStarred] = useState(false);
+  const [labelNameSingularEn, setLabelNameSingularEn] = useState("");
+  const [labelNameSingularPl, setLabelNameSingularPl] = useState("");
+  const [labelNamePluralEn, setLabelNamePluralEn] = useState("");
+  const [labelNamePluralPl, setLabelNamePluralPl] = useState("");
   const { t } = useTranslation();
   const { ref, inView } = useInView({
     triggerOnce: true,
@@ -50,7 +61,11 @@ const Activities = () => {
       }
     };
     fetchActivitiesData();
-  }, [accessToken, imageUrl, image]);
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+  }, [accessToken, image]);
 
   const handleView = (activity: IActivity) => {
     setSelectedActivity(activity);
@@ -68,7 +83,7 @@ const Activities = () => {
   };
 
   const handleAdd = () => {
-    setIsAddModalOpen(true);
+    setIsEditModalOpen(true);
   };
 
   const handleEditSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -127,11 +142,6 @@ const Activities = () => {
     // }
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] || null;
-    setImage(file);
-  };
-
   const handleDeleteSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsDeleteModalOpen(false);
@@ -155,135 +165,260 @@ const Activities = () => {
     // }
   };
 
-  // const handleAddSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  //   e.preventDefault();
-  //   // setIsAddModalOpen(false);
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setImage(e.target.files[0]);
+      setImagePreview(URL.createObjectURL(e.target.files[0]));
+    }
+  };
 
-  //   let imageUrl = "";
+  const getPresignedUrl = async (
+    filename: string,
+    accessToken: string,
+    cancelToken: CancelTokenSource
+  ) => {
+    const { status, data } = await axiosInstance.get(
+      `${API.ACTIVITY_PRESIGNED_URL}?filename=${filename}`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cancelToken: cancelToken.token,
+      }
+    );
+    if (status !== 200) {
+      toast.error("Unexpected Error!");
+      throw new Error("Failed to get pre-signed URL");
+    }
+    return data.payload.data;
+  };
 
-  //   if (image) {
-  //     const formData = new FormData();
-  //     formData.append("image", image);
+  const checkIfActivityExists = async (
+    activityNameEn: string,
+    activityNamePl: string,
+    accessToken: string,
+    cancelToken: CancelTokenSource
+  ) => {
+    const response = await axiosInstance.get(
+      `${API.ACTIVITIES}?nameEn=${activityNameEn}&namePl=${activityNamePl}`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cancelToken: cancelToken.token,
+      }
+    );
+    return response.data.exists;
+  };
 
-  //     try {
-  //       const response = await axiosInstance.post(
-  //         `${API.ADD_ACTIVITY}`,
-  //         formData,
-  //         {
-  //           headers: {
-  //             "Content-Type": "multipart/form-data",
-  //           },
-  //         }
-  //       );
-  //       console.log(response.data.imageUrl);
-  //       imageUrl = response.data.imageUrl;
-  //     } catch (error) {
-  //       console.error("Error uploading image:", error);
-  //     }
-  //   }
-
-  //   const newActivity: IActivity = {
-  //     _id: 0,
-  //     localizedName: {
-  //       en: activityNameEn,
-  //       pl: activityNamePl,
-  //     },
-  //     logoPictureUrl: imageUrl,
-  //   };
-
-  //   try {
-  //     const response = await axiosInstance.post(
-  //       `${API.ACTIVITIES}`,
-  //       newActivity,
-  //       {
-  //         headers: {
-  //           Authorization: `Bearer ${accessToken}`,
-  //         },
-  //       }
-  //     );
-  //     if (response.status === 201) {
-  //       setActivitiey((prevActivities) => [...prevActivities, response.data]);
-  //     }
-  //   } catch (error) {
-  //     console.error("Error adding activity:", error);
-  //   } finally {
-  //     setIsAddModalOpen(false);
-  //   }
-  // };
+  const addActivity = async (
+    payload: IActivityPayload,
+    accessToken: string,
+    cancelToken: CancelTokenSource
+  ): Promise<IActivity> => {
+    const response = await axiosInstance.post(`${API.ADD_ACTIVITY}`, payload, {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      cancelToken: cancelToken.token,
+    });
+    if (response.status === 201) {
+      return response.data.data;
+    }
+    throw new Error("Failed to add activity");
+  };
 
   const handleAddSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    let imageUrl = "";
-
-    if (image) {
-      const formData = new FormData();
-      formData.append("image", image);
-
-      try {
-        const response = await axiosInstance.post(
-          `${API.ADD_ACTIVITY}`,
-          formData,
-          {
-            headers: {
-              Authorization: `Bearer ${accessToken}`,
-              "Content-Type": "multipart/form-data",
-            },
-          }
-        );
-        console.log(response.data.imageUrl);
-        imageUrl = response.data.imageUrl;
-      } catch (error) {
-        console.error("Error uploading image:", error);
-        if (error.response) {
-          console.error("Error response:", error.response.data);
-          console.error("Error status:", error.response.status);
-          console.error("Error headers:", error.response.headers);
-        } else if (error.request) {
-          console.error("Error request:", error.request);
-        } else {
-          console.error("Error message:", error.message);
-        }
-      }
+    if (!image) {
+      console.error("No image selected");
+      return;
     }
 
-    const newActivity: IActivity = {
-      _id: 0,
-      localizedName: {
-        en: activityNameEn,
-        pl: activityNamePl,
-      },
-      logoPictureUrl: imageUrl,
-    };
+    if (!accessToken) {
+      console.error("No access token available");
+      return;
+    }
+
+    const source = axios.CancelToken.source();
 
     try {
-      const response = await axiosInstance.post(
-        `${API.ACTIVITIES}`,
-        newActivity,
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
+      const filename = image.name;
+      const presignedData = await getPresignedUrl(
+        filename,
+        accessToken,
+        source
       );
-      if (response.status === 201) {
-        setActivitiey((prevActivities) => [...prevActivities, response.data]);
+
+      const payload: IActivityPayload = {
+        localizedName: {
+          en: activityNameEn,
+          pl: activityNamePl,
+        },
+        logoPictureUrl: presignedData.cloudFrontUrl,
+        isStarred,
+        isAddedNew,
+        isComingSoon,
+        labelNameSingular: {
+          en: labelNameSingularEn,
+          pl: labelNameSingularPl,
+        },
+        labelNamePlural: {
+          en: labelNamePluralEn,
+          pl: labelNamePluralPl,
+        },
+      };
+
+      const activityExists = await checkIfActivityExists(
+        activityNameEn,
+        activityNamePl,
+        accessToken,
+        source
+      );
+
+      if (activityExists) {
+        source.cancel("Activity already exists");
+        toast.error("Activity already exists!");
+        return;
+      }
+
+      const newActivity = await addActivity(payload, accessToken, source);
+      console.log("New activity:", newActivity);
+
+      if (
+        newActivity &&
+        newActivity.localizedName &&
+        newActivity.localizedName.en
+      ) {
+        setActivitiey((prevActivities) => [...prevActivities, newActivity]);
+        toast.success("Activity added successfully!");
+      } else {
+        throw new Error("Unexpected response structure");
       }
     } catch (error) {
       console.error("Error adding activity:", error);
-      if (error.response) {
+      if (axios.isCancel(error)) {
+        console.log("Request canceled:", error.message);
+      } else if (error.response) {
         console.error("Error response:", error.response.data);
         console.error("Error status:", error.response.status);
         console.error("Error headers:", error.response.headers);
+
+        if (error.response.data.event === "ACTIVITY_NAME_EXIST") {
+          toast.error("Activity already exists!");
+        }
       } else if (error.request) {
         console.error("Error request:", error.request);
       } else {
         console.error("Error message:", error.message);
       }
     } finally {
-      setIsAddModalOpen(false);
+      setIsEditModalOpen(false);
     }
   };
+  // const handleAddSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  //   e.preventDefault();
+
+  //   if (!image) {
+  //     console.error("No image selected");
+  //     return;
+  //   }
+  //   const source = axios.CancelToken.source();
+  //   try {
+  //     // Step 1: Get the pre-signed URL
+  //     const filename = image.name;
+  //     const { status, data } = await axiosInstance.get(
+  //       `${API.ACTIVITY_PRESIGNED_URL}?filename=${filename}`,
+  //       {
+  //         headers: {
+  //           Authorization: `Bearer ${accessToken}`,
+  //         },
+  //         cancelToken: source.token,
+  //       }
+  //     );
+  //     if (status !== 200) {
+  //       throw new Error("Failed to get pre-signed URL");
+  //     }
+  //     // Step 3: Prepare the payload
+  //     const payload = {
+  //       localizedName: {
+  //         en: activityNameEn,
+  //         pl: activityNamePl,
+  //       },
+  //       logoPictureUrl: data.payload.data.cloudFrontUrl,
+  //       isStarred,
+  //       isAddedNew,
+  //       isComingSoon,
+  //       labelNameSingular: {
+  //         en: labelNameSingularEn,
+  //         pl: labelNameSingularPl,
+  //       },
+  //       labelNamePlural: {
+  //         en: labelNamePluralEn,
+  //         pl: labelNamePluralPl,
+  //       },
+  //     };
+
+  //     // Step 4: Check if the data already exists
+  //     const checkResponse = await axiosInstance.get(
+  //       `${API.ACTIVITIES}?nameEn=${activityNameEn}&namePl=${activityNamePl}`,
+  //       {
+  //         headers: {
+  //           Authorization: `Bearer ${accessToken}`,
+  //         },
+  //         cancelToken: source.token,
+  //       }
+  //     );
+
+  //     console.log("Check response:", checkResponse.data);
+
+  //     if (checkResponse.data.exists) {
+  //       source.cancel("Activity already exists");
+  //       toast.error("Activity already exists!");
+  //       return;
+  //     }
+
+  //     // Step 5: Send the payload to the main endpoint
+  //     const response = await axiosInstance.post(
+  //       `${API.ADD_ACTIVITY}`,
+  //       payload,
+  //       {
+  //         headers: {
+  //           Authorization: `Bearer ${accessToken}`,
+  //           "Content-Type": "application/json",
+  //         },
+  //         cancelToken: source.token,
+  //       }
+  //     );
+  //     console.log(response);
+  //     if (response.status === 201) {
+  //       setActivitiey((prevActivities) => [...prevActivities, response.data]);
+  //       toast.success("Activity added successfully!");
+  //     }
+  //   } catch (error) {
+  //     console.error("Error adding activity:", error);
+  //     if (axios.isCancel(error)) {
+  //       console.log("Request canceled:", error.message);
+  //     } else if (error.response) {
+  //       console.error("Error response:", error.response.data);
+  //       console.error("Error status:", error.response.status);
+  //       console.error("Error headers:", error.response.headers);
+
+  //       // Check for specific error indicating activity already exists
+  //       if (error.response.data.event === "ACTIVITY_NAME_EXIST") {
+  //         toast.error("Activity already exists!");
+  //       }
+  //     } else if (error.request) {
+  //       console.error("Error request:", error.request);
+  //     } else {
+  //       console.error("Error message:", error.message);
+  //     }
+  //   } finally {
+  //     setIsEditModalOpen(false);
+  //   }
+  // };
 
   const skeletonCount = activitiey.length || 15;
   return (
@@ -328,6 +463,7 @@ const Activities = () => {
               key={item._id}
               className="border border-gray-300 rounded-lg overflow-hidden text-center p-2"
               ref={ref}
+              data-aos="fade-up"
             >
               {inView && (
                 <>
@@ -503,14 +639,14 @@ const Activities = () => {
       )}
 
       {/* Add New Activity Modal */}
-      {isAddModalOpen && (
+      {isEditModalOpen && (
         <Modal
-          isOpen={isAddModalOpen}
-          closeModal={() => setIsAddModalOpen(false)}
+          isOpen={isEditModalOpen}
+          closeModal={() => setIsEditModalOpen(false)}
           title="Add New Activity"
         >
           <form onSubmit={handleAddSubmit}>
-            <div className="flex flex-col space-y-2">
+            <div className="flex flex-col space-y-4">
               <div className="flex flex-col space-y-1">
                 <label htmlFor="activityNameEn">Activity Name (EN)</label>
                 <Input
@@ -533,25 +669,131 @@ const Activities = () => {
                   placeholder="Name (PL)"
                 />
               </div>
+              <div className="flex space-x-4">
+                <div className="flex flex-col space-y-1 w-1/2">
+                  <label htmlFor="labelNameSingularEn">
+                    Label Name Singular (EN)
+                  </label>
+                  <Input
+                    id="labelNameSingularEn"
+                    type="text"
+                    value={labelNameSingularEn}
+                    onChange={(e) => setLabelNameSingularEn(e.target.value)}
+                    className="border border-gray-300 rounded p-2"
+                    placeholder="Label Name Singular (EN)"
+                  />
+                </div>
+                <div className="flex flex-col space-y-1 w-1/2">
+                  <label htmlFor="labelNameSingularPl">
+                    Label Name Singular (PL)
+                  </label>
+                  <Input
+                    id="labelNameSingularPl"
+                    type="text"
+                    value={labelNameSingularPl}
+                    onChange={(e) => setLabelNameSingularPl(e.target.value)}
+                    className="border border-gray-300 rounded p-2"
+                    placeholder="Label Name Singular (PL)"
+                  />
+                </div>
+              </div>
+              <div className="flex space-x-4">
+                <div className="flex flex-col space-y-1 w-1/2">
+                  <label htmlFor="labelNamePluralEn">
+                    Label Name Plural (EN)
+                  </label>
+                  <Input
+                    id="labelNamePluralEn"
+                    type="text"
+                    value={labelNamePluralEn}
+                    onChange={(e) => setLabelNamePluralEn(e.target.value)}
+                    className="border border-gray-300 rounded p-2"
+                    placeholder="Label Name Plural (EN)"
+                  />
+                </div>
+                <div className="flex flex-col space-y-1 w-1/2">
+                  <label htmlFor="labelNamePluralPl">
+                    Label Name Plural (PL)
+                  </label>
+                  <Input
+                    id="labelNamePluralPl"
+                    type="text"
+                    value={labelNamePluralPl}
+                    onChange={(e) => setLabelNamePluralPl(e.target.value)}
+                    className="border border-gray-300 rounded p-2"
+                    placeholder="Label Name Plural (PL)"
+                  />
+                </div>
+              </div>
               <div className="flex flex-col space-y-1">
-                <label htmlFor="activityImage">Activity Image</label>
+                <label>Options</label>
+                <div className="flex space-x-4">
+                  <div className="flex items-center space-x-2">
+                    <input
+                      type="radio"
+                      id="isStarred"
+                      name="option"
+                      checked={isStarred}
+                      onChange={() => {
+                        setIsStarred(true);
+                        setIsComingSoon(false);
+                        setIsAddedNew(false);
+                      }}
+                      className="border border-gray-300 rounded p-2 h-4 w-4"
+                    />
+                    <label htmlFor="isStarred">Featured</label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <input
+                      type="radio"
+                      id="isComingSoon"
+                      name="option"
+                      checked={isComingSoon}
+                      onChange={() => {
+                        setIsStarred(false);
+                        setIsComingSoon(true);
+                        setIsAddedNew(false);
+                      }}
+                      className="border border-gray-300 rounded p-2 h-4 w-4"
+                    />
+                    <label htmlFor="isComingSoon">Coming Soon</label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <input
+                      type="radio"
+                      id="isAddedNew"
+                      name="option"
+                      checked={isAddedNew}
+                      onChange={() => {
+                        setIsStarred(false);
+                        setIsComingSoon(false);
+                        setIsAddedNew(true);
+                      }}
+                      className="border border-gray-300 rounded p-2 h-4 w-4"
+                    />
+                    <label htmlFor="isAddedNew">New</label>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-col space-y-1">
+                <label htmlFor="activityImage">Activity Photo</label>
                 <input
                   type="file"
                   accept="image/*"
                   onChange={handleFileChange}
                   className="border border-gray-300 rounded p-2"
                 />
+                {imagePreview && (
+                  <img
+                    src={imagePreview}
+                    alt="Preview"
+                    className="w-24 h-24 mt-2"
+                  />
+                )}
               </div>
               <div className="flex justify-center space-x-2">
                 <Button type="submit" fullWidth>
-                  Add
-                </Button>
-                <Button
-                  variant={"cancel"}
-                  fullWidth
-                  onClick={() => setIsAddModalOpen(false)}
-                >
-                  Cancel
+                  Add new Activity
                 </Button>
               </div>
             </div>

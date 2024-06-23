@@ -24,6 +24,22 @@ export interface ILoginInput {
   };
 }
 
+export interface IBusinesses {
+  bookingsCount: number;
+  claimed: boolean;
+  isApproved: boolean;
+  isRecommended: boolean;
+  name: string;
+  serviceProviderBranch: {
+    createdAt: string;
+    name: string;
+    pics: string[];
+  };
+  serviceProviderBranchActivitiesCount: number;
+  _id: string;
+  image?: File[];
+}
+
 export interface IUser {
   _id: number;
   name: string;
@@ -39,5 +55,54 @@ export interface IActivity {
     pl: string;
   };
   logoPictureUrl: string;
-  image?: File;
+  isStarred: boolean;
+  isAddedNew: boolean;
+  isComingSoon: boolean;
+  labelNameSingular: {
+    en: string;
+    pl: string;
+  };
+  labelNamePlural: {
+    en: string;
+    pl: string;
+  };
+}
+
+export interface IActivityPayload {
+  localizedName: {
+    en: string;
+    pl: string;
+  };
+  logoPictureUrl: string;
+  isStarred: boolean;
+  isAddedNew: boolean;
+  isComingSoon: boolean;
+  labelNameSingular: {
+    en: string;
+    pl: string;
+  };
+  labelNamePlural: {
+    en: string;
+    pl: string;
+  };
+}
+
+export interface IContactFormData {
+  _id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+}
+
+export interface ICountryData {
+  _id: string;
+  name: string;
+  currency: string;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
 }
