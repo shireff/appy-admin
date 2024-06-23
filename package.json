@@ -5,6 +5,7 @@
   "author": "Ehab Moustafa <ehab.moustafa@appy.day>",
   "private": true,
   "type": "module",
+  "homepage": ".",
   "scripts": {
     "validate-translations": "node ./scripts/validate-translations.js",
     "dev": "vite --port=4002 --host",
@@ -16,7 +17,9 @@
     "format": "prettier-eslint --write \"src/**/*.{js,jsx,ts,tsx}\"",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "remove-unused": "npm-check --unused --remove"
+    "remove-unused": "npm-check --unused --remove",
+    "test": "react-scripts test",
+  "eject": "react-scripts eject"
   },
   "dependencies": {
     "@emotion/react": "^11.11.4",
@@ -83,6 +86,7 @@
     "yup": "^1.4.0"
   },
   "devDependencies": {
+    "@pwa/cli": "^0.5.4",
     "@types/js-cookie": "^3.0.6",
     "@types/node": "^18.19.31",
     "@types/react": "^18.3.3",
