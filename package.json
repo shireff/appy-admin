@@ -6,7 +6,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate-translations": "node ./scripts/validate-translations.js",
     "dev": "vite --port=4002 --host",
     "dev:local": "vite --mode be-local --port=4002 --host",
     "dev:msw": "vite --mode msw --port=4002 --host",
