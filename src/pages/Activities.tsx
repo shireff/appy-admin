@@ -596,7 +596,7 @@ const Activities = () => {
                   onChange={handleFileChange}
                   className="border border-gray-300 rounded p-2"
                 />
-                {imageUrl && <img src={imageUrl} alt="Activity" />}
+                {image && <img src={image} alt="Activity" />}
               </div>
               <div className="flex justify-center space-x-2">
                 <Button fullWidth>Edit</Button>

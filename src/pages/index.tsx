@@ -289,16 +289,16 @@ const HomePage = () => {
                 <img
                   src={business.serviceProviderBranch.pics[0]}
                   alt={`${business.name} pic`}
-                  className="w-full h-1/2 object-cover cursor-pointer"
+                  className="w-full h-[250px] object-cover cursor-pointer"
                   onClick={() =>
                     handleImageClick(business.serviceProviderBranch.pics, 0)
                   }
                 />
               )}
-              <div className="p-4">
-                <h2 className="text-xl font-bold">{business.name}</h2>
+              <div className="p-6">
+                <h2 className="text-2xl font-bold">{business.name}</h2>
                 <span
-                  className={`inline-block px-2 py-1 mt-2 text-sm font-semibold rounded-full ${
+                  className={`inline-block px-3 py-1 mt-2 text-sm font-semibold rounded-full ${
                     business.isApproved
                       ? "bg-green-100 text-green-800"
                       : "bg-red-100 text-red-800"
@@ -334,21 +334,21 @@ const HomePage = () => {
                     business.serviceProviderBranch.createdAt
                   ).toLocaleDateString()}
                 </p>
-                <div className="flex justify-between space-x-2 mt-2 sm:pb-10 lg:pb-10 font-semibold">
+                <div className="flex flex-row sm:flex-row justify-between space-y-2 sm:space-y-0 sm:space-x-2 mt-4 font-semibold">
                   <button
-                    className="w-full text-blue-500 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 p-3"
+                    className="w-full sm:w-auto text-blue-500 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 p-3"
                     onClick={() => handleView(business)}
                   >
                     {t("View")}
                   </button>
                   <button
-                    className="w-full text-green-500 hover:text-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 p-3"
+                    className="w-full sm:w-auto text-green-500 hover:text-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 p-3"
                     onClick={() => handleEdit(business)}
                   >
                     {t("Edit")}
                   </button>
                   <button
-                    className="w-full text-red-500 hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 p-3 flex items-center justify-center"
+                    className="w-full sm:w-auto text-red-500 hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 p-3 flex items-center justify-center"
                     onClick={() => handleDelete(business)}
                   >
                     <span className="mr-1">×</span> {t("Delete")}

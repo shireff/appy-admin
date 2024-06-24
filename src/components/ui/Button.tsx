@@ -18,7 +18,8 @@ const buttonVariants = cva(
           "bg-green-600 dark:bg-green-500 dark:text-white hover:bg-green-700",
         warning:
           "bg-yellow-500 dark:bg-yellow-400 dark:text-black hover:bg-yellow-600",
-
+        pdf: "bg-blue-500 px-4 py-2 rounded mr-2 hover:bg-blue-700",
+        csv: "bg-green-500 px-4 py-2 rounded hover:bg-green-700",
         // ** OUTLINE
         outline:
           "border border-indigo-400 hover:text-white bg-transparent text-black hover:border-transparent hover:bg-indigo-600 dark:text-gray-700 dark:hover:text-white",

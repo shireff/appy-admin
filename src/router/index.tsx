@@ -199,6 +199,7 @@ import City from "../pages/City";
 import { AuthContext } from "../context/context";
 import axiosInstance from "../config/axios.config";
 import { API } from "../endpoints/EndPoints";
+import Dashboard from "../pages/Dashboard";
 
 const AppRoutes = () => {
   const { loggedIn, refreshToken, setAccessToken, setLoggedIn } =
@@ -271,6 +272,14 @@ const AppRoutes = () => {
           element={
             <ProtectedRoute isAllowed={loggedIn} redirectPath="/login">
               <City />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute isAllowed={loggedIn} redirectPath="/login">
+              <Dashboard />
             </ProtectedRoute>
           }
         />

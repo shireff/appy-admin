@@ -161,6 +161,16 @@ const Navbar = () => {
                   {t("City")}
                 </NavLink>
               </li>
+              <li>
+                <NavLink
+                  onClick={closeMenu}
+                  to="dashboard"
+                  className={NavClass}
+                  aria-current="page"
+                >
+                  {t("Dashboard")}
+                </NavLink>
+              </li>
             </ul>
           </div>
           {/* <div
