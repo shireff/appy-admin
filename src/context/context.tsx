@@ -4,14 +4,17 @@ import authService from "./../config/authService";
 import { getCookie } from "./../hooks/useGetCookie";
 import { setCookie } from "./../hooks/useSetCookie";
 import { deleteCookie } from "./../hooks/useDeleteCookie";
-
+import { toast } from "react-hot-toast";
 interface AuthContextType {
-  accessToken: string | null | boolean;
+  accessToken: string | null;
   setAccessToken: (token: string | null) => void;
   loggedIn: boolean;
   setLoggedIn: (status: boolean) => void;
-  login: (credentials: { email: string; password: string }) => Promise<void>;
-  logout: () => void;
+  login: (
+    credentials: { email: string; password: string },
+    navigate: (path: string) => void
+  ) => Promise<void>;
+  logout: (navigate: (path: string) => void) => void;
   userName: string | null;
   setUserName: (status: string) => void;
   refreshToken: string | null;
@@ -45,72 +48,68 @@ export const AuthProvider = ({ children }: IProps) => {
   const [loggedIn, setLoggedIn] = useState<boolean>(false);
   const [userName, setUserName] = useState<string | null>("");
 
-  const login = async (credentials: { email: string; password: string }) => {
+  const login = async (
+    credentials: { email: string; password: string },
+    navigate: (path: string) => void
+  ) => {
     try {
       const userData = await authService.login(credentials);
-
-      if (userData.success) {
-        setCookie("accessToken", userData.data.accessToken);
-        setCookie("refreshToken", userData.data.refreshToken);
+      if (userData.data) {
         setAccessToken(userData.data.accessToken);
         setRefreshToken(userData.data.refreshToken);
         setLoggedIn(true);
         setUserName(userData.data.name);
-        localStorage.setItem("userName", JSON.stringify(userData.data.name));
+        setCookie("accessToken", userData.data.accessToken);
+        setCookie("refreshToken", userData.data.refreshToken);
+        setCookie("userName", userData.data.name);
+        navigate("/");
       } else {
+        toast.error("Login failed");
         throw new Error("Login failed");
       }
     } catch (error) {
-      console.log("Login error");
+      console.log("Login error:", error);
       throw error;
     }
   };
 
   const refreshAccessToken = async () => {
     try {
-      const refreshTokenCookie = getCookie("refreshToken");
-      if (refreshTokenCookie) {
-        const newAccessToken = await authService.refreshToken();
-        setCookie("accessToken", newAccessToken);
+      const newAccessToken = await authService.refreshToken();
+      if (newAccessToken) {
         setAccessToken(newAccessToken);
+        setCookie("accessToken", newAccessToken);
         setLoggedIn(true);
       }
     } catch (error) {
       console.error("Error refreshing access token:", error);
-      logout();
+      logout(() => {});
     }
   };
 
   useEffect(() => {
-    const checkUserSession = async () => {
-      try {
-        const accessTokenCookie = getCookie("accessToken");
-        if (accessTokenCookie) {
-          setAccessToken(accessTokenCookie);
-          setLoggedIn(true);
-        } else {
-          await refreshAccessToken();
-        }
-      } catch (error) {
-        console.error("Error checking user session:", error);
-      }
-    };
+    const savedAccessToken = getCookie("accessToken");
+    const savedRefreshToken = getCookie("refreshToken");
+    const savedUserName = getCookie("userName");
 
-    checkUserSession();
-  }, [refreshToken]);
-
-  const logout = () => {
-    try {
-      authService.logout();
-      deleteCookie("accessToken");
-      deleteCookie("refreshToken");
-      setRefreshToken(null);
-      setUserName("");
-    } catch (error) {
-      console.log(error);
+    if (savedAccessToken && savedRefreshToken && savedUserName) {
+      setAccessToken(savedAccessToken);
+      setRefreshToken(savedRefreshToken);
+      setUserName(savedUserName);
+      setLoggedIn(true);
     }
+  }, []);
+
+  const logout = (navigate: (path: string) => void) => {
+    authService.logout();
     setAccessToken(null);
+    setRefreshToken(null);
     setLoggedIn(false);
+    setUserName("");
+    deleteCookie("accessToken");
+    deleteCookie("refreshToken");
+    deleteCookie("userName");
+    navigate("/login");
   };
 
   return (

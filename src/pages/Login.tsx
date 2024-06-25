@@ -1,5 +1,5 @@
 import { SubmitHandler, useForm } from "react-hook-form";
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { ReactComponent as LoginImg } from "./../assets/loginImg.svg";
 import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
@@ -11,11 +11,14 @@ import InputErrorMsg from "./../components/ui/InputErrorMsg";
 import toast from "react-hot-toast";
 import { AuthContext } from "../context/context";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const { t } = useTranslation();
 
   const { login } = useContext(AuthContext);
+  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -25,7 +28,7 @@ const Login = () => {
   });
   const loginHandler: SubmitHandler<IFormInput> = async (data) => {
     try {
-      await login(data);
+      await login(data, navigate);
     } catch (error) {
       console.error(error);
       toast.error("Invalid Email Or Password", {
@@ -37,7 +40,6 @@ const Login = () => {
     }
   };
 
-  // ** Render input login
   const renderInputLogin = LOGIN_FORM.map(
     ({ lable, name, placeholder, type, validation }, idx) => {
       return (
@@ -68,7 +70,7 @@ const Login = () => {
     <>
       <div className="flex items-center overflow-hidden ">
         <div className="my-auto hidden h-screen w-full flex-col items-center justify-center bg-hover object-cover lg:flex">
-          <LoginImg className="w-full" alt="Authentication Picture" />
+          <LoginImg className="w-full" />
         </div>
         <div className="w-full px-4 pt-10 mx-auto h-full max-w-full">
           <div className="mx-auto md:max-w-[384px]">
