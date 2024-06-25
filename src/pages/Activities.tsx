@@ -83,7 +83,7 @@ const Activities = () => {
   };
 
   const handleAdd = () => {
-    setIsEditModalOpen(true);
+    setIsAddedNew(true);
   };
 
   const handleEditSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -550,7 +550,7 @@ const Activities = () => {
         >
           <form onSubmit={handleEditSubmit}>
             <div className="flex flex-col space-y-2">
-              <div className="flex flex-col space-y-1">
+              {/* <div className="flex flex-col space-y-1">
                 <label htmlFor="activityNameEn">Activity Name (EN)</label>
                 <Input
                   id="activityNameEn"
@@ -597,7 +597,7 @@ const Activities = () => {
                   className="border border-gray-300 rounded p-2"
                 />
                 {image && <img src={image} alt="Activity" />}
-              </div>
+              </div> */}
               <div className="flex justify-center space-x-2">
                 <Button fullWidth>Edit</Button>
                 <Button
@@ -639,10 +639,10 @@ const Activities = () => {
       )}
 
       {/* Add New Activity Modal */}
-      {isEditModalOpen && (
+      {isAddedNew && (
         <Modal
-          isOpen={isEditModalOpen}
-          closeModal={() => setIsEditModalOpen(false)}
+          isOpen={isAddedNew}
+          closeModal={() => setIsAddedNew(false)}
           title="Add New Activity"
         >
           <form onSubmit={handleAddSubmit}>

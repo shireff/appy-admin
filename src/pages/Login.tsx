@@ -11,11 +11,14 @@ import InputErrorMsg from "./../components/ui/InputErrorMsg";
 import toast from "react-hot-toast";
 import { AuthContext } from "../context/context";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const { t } = useTranslation();
 
   const { login } = useContext(AuthContext);
+  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -25,7 +28,7 @@ const Login = () => {
   });
   const loginHandler: SubmitHandler<IFormInput> = async (data) => {
     try {
-      await login(data);
+      await login(data, navigate);
     } catch (error) {
       console.error(error);
       toast.error("Invalid Email Or Password", {
@@ -37,7 +40,6 @@ const Login = () => {
     }
   };
 
-  // ** Render input login
   const renderInputLogin = LOGIN_FORM.map(
     ({ lable, name, placeholder, type, validation }, idx) => {
       return (
