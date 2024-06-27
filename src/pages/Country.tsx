@@ -198,7 +198,14 @@ const Country = () => {
               <Button type="submit" fullWidth className="mt-4">
                 {t("Submit")}
               </Button>
-              <Button variant={"cancel"} fullWidth className="mt-4">
+              <Button
+                onClick={() => {
+                  setIsAddModalOpen(false);
+                }}
+                variant={"cancel"}
+                fullWidth
+                className="mt-4"
+              >
                 {t("Cancel")}
               </Button>
             </div>

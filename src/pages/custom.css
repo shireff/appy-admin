@@ -1,0 +1,5 @@
+@layer utilities {
+  .bg-custom-page {
+    @apply bg-gray-800; /* Replace with your desired background color or image */
+  }
+}

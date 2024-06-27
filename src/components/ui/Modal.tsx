@@ -7,7 +7,17 @@ interface IModal {
   closeModal: () => void;
   title?: string;
   description?: string;
-  children: ReactNode;
+  chartData?: {
+    labels: string[];
+    datasets: {
+      label: string;
+      data: number[];
+      backgroundColor: string;
+      borderColor: string;
+      borderWidth: number;
+    }[];
+  };
+  children?: ReactNode;
 }
 
 const Modal = ({
