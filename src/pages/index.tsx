@@ -237,7 +237,7 @@ const HomePage = () => {
             {t("Unapproved")}
           </button>
         </div>
-        <div className="relative w-full sm:w-full md:w-full lg:w-[50%] md:mt-0 lg:mb-6">
+        <div className="relative w-full sm:w-full md:w-full lg:w-[50%] md:mt-0 lg:mb-8">
           <input
             type="text"
             placeholder="Search..."

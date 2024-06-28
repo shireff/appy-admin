@@ -246,17 +246,441 @@ const Dashboard = () => {
     },
   };
 
-  const handleButtonClick = (period: string) => {
+  // const handleButtonClick = (period: string) => {
+  //   setActiveButton(period);
+
+  //   let newData: ChartData<"line"> = {
+  //     labels: [],
+  //     datasets: [],
+  //   };
+
+  //   switch (period) {
+  //     case "All":
+  //       newData = {
+  //         labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+  //         datasets: [
+  //           {
+  //             label: "Accepted",
+  //             data: [65, 59, 80, 81, 56, 55],
+  //             fill: true,
+  //             backgroundColor: "rgba(75, 192, 192, 0.2)",
+  //             borderColor: "rgba(75, 192, 192, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Declined",
+  //             data: [28, 48, 40, 19, 86, 27],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 99, 132, 0.2)",
+  //             borderColor: "rgba(255, 99, 132, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Pending",
+  //             data: [35, 45, 60, 55, 40, 50],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 205, 86, 0.2)",
+  //             borderColor: "rgba(255, 205, 86, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Canceled",
+  //             data: [10, 20, 30, 40, 50, 60],
+  //             fill: true,
+  //             backgroundColor: "rgba(153, 102, 255, 0.2)",
+  //             borderColor: "rgba(153, 102, 255, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Completed",
+  //             data: [15, 25, 35, 45, 55, 65],
+  //             fill: true,
+  //             backgroundColor: "rgba(54, 162, 235, 0.2)",
+  //             borderColor: "rgba(54, 162, 235, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Confirmed",
+  //             data: [5, 15, 25, 35, 45, 55],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 159, 64, 0.2)",
+  //             borderColor: "rgba(255, 159, 64, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //         ],
+  //       };
+  //       break;
+  //     case "Today":
+  //       newData = {
+  //         labels: ["Hour 1", "Hour 2", "Hour 3", "Hour 4", "Hour 5", "Hour 6"],
+  //         datasets: [
+  //           {
+  //             label: "Accepted",
+  //             data: [10, 12, 8, 15, 20, 18],
+  //             fill: true,
+  //             backgroundColor: "rgba(75, 192, 192, 0.2)",
+  //             borderColor: "rgba(75, 192, 192, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Declined",
+  //             data: [5, 8, 6, 10, 12, 9],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 99, 132, 0.2)",
+  //             borderColor: "rgba(255, 99, 132, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Pending",
+  //             data: [3, 4, 5, 6, 4, 5],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 205, 86, 0.2)",
+  //             borderColor: "rgba(255, 205, 86, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Canceled",
+  //             data: [1, 2, 3, 4, 5, 6],
+  //             fill: true,
+  //             backgroundColor: "rgba(153, 102, 255, 0.2)",
+  //             borderColor: "rgba(153, 102, 255, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Completed",
+  //             data: [2, 3, 4, 5, 6, 7],
+  //             fill: true,
+  //             backgroundColor: "rgba(54, 162, 235, 0.2)",
+  //             borderColor: "rgba(54, 162, 235, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Confirmed",
+  //             data: [1, 2, 3, 4, 5, 6],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 159, 64, 0.2)",
+  //             borderColor: "rgba(255, 159, 64, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //         ],
+  //       };
+  //       break;
+  //     case "1 Week":
+  //       newData = {
+  //         labels: [
+  //           "Day 1",
+  //           "Day 2",
+  //           "Day 3",
+  //           "Day 4",
+  //           "Day 5",
+  //           "Day 6",
+  //           "Day 7",
+  //         ],
+  //         datasets: [
+  //           {
+  //             label: "Accepted",
+  //             data: [50, 55, 60, 65, 70, 75, 80],
+  //             fill: true,
+  //             backgroundColor: "rgba(75, 192, 192, 0.2)",
+  //             borderColor: "rgba(75, 192, 192, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Declined",
+  //             data: [20, 25, 30, 35, 40, 45, 50],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 99, 132, 0.2)",
+  //             borderColor: "rgba(255, 99, 132, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Pending",
+  //             data: [15, 18, 20, 22, 25, 28, 30],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 205, 86, 0.2)",
+  //             borderColor: "rgba(255, 205, 86, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Canceled",
+  //             data: [5, 8, 10, 12, 15, 18, 20],
+  //             fill: true,
+  //             backgroundColor: "rgba(153, 102, 255, 0.2)",
+  //             borderColor: "rgba(153, 102, 255, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Completed",
+  //             data: [8, 10, 12, 15, 18, 20, 22],
+  //             fill: true,
+  //             backgroundColor: "rgba(54, 162, 235, 0.2)",
+  //             borderColor: "rgba(54, 162, 235, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Confirmed",
+  //             data: [3, 5, 6, 8, 9, 10, 12],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 159, 64, 0.2)",
+  //             borderColor: "rgba(255, 159, 64, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //         ],
+  //       };
+  //       break;
+  //     case "1 Month":
+  //       newData = {
+  //         labels: ["Week 1", "Week 2", "Week 3", "Week 4"],
+  //         datasets: [
+  //           {
+  //             label: "Accepted",
+  //             data: [200, 250, 300, 350],
+  //             fill: true,
+  //             backgroundColor: "rgba(75, 192, 192, 0.2)",
+  //             borderColor: "rgba(75, 192, 192, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Declined",
+  //             data: [80, 100, 120, 140],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 99, 132, 0.2)",
+  //             borderColor: "rgba(255, 99, 132, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Pending",
+  //             data: [60, 70, 80, 90],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 205, 86, 0.2)",
+  //             borderColor: "rgba(255, 205, 86, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Canceled",
+  //             data: [20, 25, 30, 35],
+  //             fill: true,
+  //             backgroundColor: "rgba(153, 102, 255, 0.2)",
+  //             borderColor: "rgba(153, 102, 255, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Completed",
+  //             data: [30, 35, 40, 45],
+  //             fill: true,
+  //             backgroundColor: "rgba(54, 162, 235, 0.2)",
+  //             borderColor: "rgba(54, 162, 235, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Confirmed",
+  //             data: [10, 12, 15, 18],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 159, 64, 0.2)",
+  //             borderColor: "rgba(255, 159, 64, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //         ],
+  //       };
+  //       break;
+  //     case "3 Months":
+  //       newData = {
+  //         labels: ["Month 1", "Month 2", "Month 3"],
+  //         datasets: [
+  //           {
+  //             label: "Accepted",
+  //             data: [600, 700, 800],
+  //             fill: true,
+  //             backgroundColor: "rgba(75, 192, 192, 0.2)",
+  //             borderColor: "rgba(75, 192, 192, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Declined",
+  //             data: [250, 300, 350],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 99, 132, 0.2)",
+  //             borderColor: "rgba(255, 99, 132, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Pending",
+  //             data: [180, 200, 220],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 205, 86, 0.2)",
+  //             borderColor: "rgba(255, 205, 86, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Canceled",
+  //             data: [70, 80, 90],
+  //             fill: true,
+  //             backgroundColor: "rgba(153, 102, 255, 0.2)",
+  //             borderColor: "rgba(153, 102, 255, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Completed",
+  //             data: [90, 100, 110],
+  //             fill: true,
+  //             backgroundColor: "rgba(54, 162, 235, 0.2)",
+  //             borderColor: "rgba(54, 162, 235, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Confirmed",
+  //             data: [35, 40, 45],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 159, 64, 0.2)",
+  //             borderColor: "rgba(255, 159, 64, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //         ],
+  //       };
+  //       break;
+  //     case "1 Year":
+  //       newData = {
+  //         labels: ["Quarter 1", "Quarter 2", "Quarter 3", "Quarter 4"],
+  //         datasets: [
+  //           {
+  //             label: "Accepted",
+  //             data: [2500, 3000, 3500, 4000],
+  //             fill: true,
+  //             backgroundColor: "rgba(75, 192, 192, 0.2)",
+  //             borderColor: "rgba(75, 192, 192, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Declined",
+  //             data: [1000, 1200, 1400, 1600],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 99, 132, 0.2)",
+  //             borderColor: "rgba(255, 99, 132, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Pending",
+  //             data: [800, 1000, 1200, 1400],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 205, 86, 0.2)",
+  //             borderColor: "rgba(255, 205, 86, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Canceled",
+  //             data: [300, 350, 400, 450],
+  //             fill: true,
+  //             backgroundColor: "rgba(153, 102, 255, 0.2)",
+  //             borderColor: "rgba(153, 102, 255, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Completed",
+  //             data: [400, 450, 500, 550],
+  //             fill: true,
+  //             backgroundColor: "rgba(54, 162, 235, 0.2)",
+  //             borderColor: "rgba(54, 162, 235, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //           {
+  //             label: "Confirmed",
+  //             data: [150, 180, 210, 240],
+  //             fill: true,
+  //             backgroundColor: "rgba(255, 159, 64, 0.2)",
+  //             borderColor: "rgba(255, 159, 64, 1)",
+  //             borderWidth: 2,
+  //             tension: 0.4,
+  //             cubicInterpolationMode: "monotone",
+  //           },
+  //         ],
+  //       };
+  //       break;
+  //     default:
+  //       break;
+  //   }
+
+  //   setLineData(newData);
+  // };
+
+  const handleButtonClick = (period) => {
     setActiveButton(period);
+    setLineData(getChartData(period));
+  };
 
-    let newData: ChartData<"line"> = {
-      labels: [],
-      datasets: [],
-    };
-
+  const getChartData = (period) => {
     switch (period) {
       case "All":
-        newData = {
+        return {
           labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
           datasets: [
             {
@@ -321,9 +745,8 @@ const Dashboard = () => {
             },
           ],
         };
-        break;
       case "Today":
-        newData = {
+        return {
           labels: ["Hour 1", "Hour 2", "Hour 3", "Hour 4", "Hour 5", "Hour 6"],
           datasets: [
             {
@@ -388,9 +811,8 @@ const Dashboard = () => {
             },
           ],
         };
-        break;
       case "1 Week":
-        newData = {
+        return {
           labels: [
             "Day 1",
             "Day 2",
@@ -453,7 +875,7 @@ const Dashboard = () => {
             },
             {
               label: "Confirmed",
-              data: [3, 5, 6, 8, 9, 10, 12],
+              data: [5, 6, 7, 8, 9, 10, 12],
               fill: true,
               backgroundColor: "rgba(255, 159, 64, 0.2)",
               borderColor: "rgba(255, 159, 64, 1)",
@@ -463,14 +885,13 @@ const Dashboard = () => {
             },
           ],
         };
-        break;
       case "1 Month":
-        newData = {
+        return {
           labels: ["Week 1", "Week 2", "Week 3", "Week 4"],
           datasets: [
             {
               label: "Accepted",
-              data: [200, 250, 300, 350],
+              data: [200, 210, 220, 230],
               fill: true,
               backgroundColor: "rgba(75, 192, 192, 0.2)",
               borderColor: "rgba(75, 192, 192, 1)",
@@ -480,7 +901,7 @@ const Dashboard = () => {
             },
             {
               label: "Declined",
-              data: [80, 100, 120, 140],
+              data: [80, 85, 90, 95],
               fill: true,
               backgroundColor: "rgba(255, 99, 132, 0.2)",
               borderColor: "rgba(255, 99, 132, 1)",
@@ -490,7 +911,7 @@ const Dashboard = () => {
             },
             {
               label: "Pending",
-              data: [60, 70, 80, 90],
+              data: [60, 65, 70, 75],
               fill: true,
               backgroundColor: "rgba(255, 205, 86, 0.2)",
               borderColor: "rgba(255, 205, 86, 1)",
@@ -510,7 +931,7 @@ const Dashboard = () => {
             },
             {
               label: "Completed",
-              data: [30, 35, 40, 45],
+              data: [25, 30, 35, 40],
               fill: true,
               backgroundColor: "rgba(54, 162, 235, 0.2)",
               borderColor: "rgba(54, 162, 235, 1)",
@@ -520,7 +941,7 @@ const Dashboard = () => {
             },
             {
               label: "Confirmed",
-              data: [10, 12, 15, 18],
+              data: [15, 20, 25, 30],
               fill: true,
               backgroundColor: "rgba(255, 159, 64, 0.2)",
               borderColor: "rgba(255, 159, 64, 1)",
@@ -530,14 +951,13 @@ const Dashboard = () => {
             },
           ],
         };
-        break;
       case "3 Months":
-        newData = {
+        return {
           labels: ["Month 1", "Month 2", "Month 3"],
           datasets: [
             {
               label: "Accepted",
-              data: [600, 700, 800],
+              data: [600, 650, 700],
               fill: true,
               backgroundColor: "rgba(75, 192, 192, 0.2)",
               borderColor: "rgba(75, 192, 192, 1)",
@@ -547,7 +967,7 @@ const Dashboard = () => {
             },
             {
               label: "Declined",
-              data: [250, 300, 350],
+              data: [240, 260, 280],
               fill: true,
               backgroundColor: "rgba(255, 99, 132, 0.2)",
               borderColor: "rgba(255, 99, 132, 1)",
@@ -557,7 +977,7 @@ const Dashboard = () => {
             },
             {
               label: "Pending",
-              data: [180, 200, 220],
+              data: [180, 195, 210],
               fill: true,
               backgroundColor: "rgba(255, 205, 86, 0.2)",
               borderColor: "rgba(255, 205, 86, 1)",
@@ -567,7 +987,7 @@ const Dashboard = () => {
             },
             {
               label: "Canceled",
-              data: [70, 80, 90],
+              data: [60, 75, 90],
               fill: true,
               backgroundColor: "rgba(153, 102, 255, 0.2)",
               borderColor: "rgba(153, 102, 255, 1)",
@@ -577,7 +997,7 @@ const Dashboard = () => {
             },
             {
               label: "Completed",
-              data: [90, 100, 110],
+              data: [75, 90, 105],
               fill: true,
               backgroundColor: "rgba(54, 162, 235, 0.2)",
               borderColor: "rgba(54, 162, 235, 1)",
@@ -587,7 +1007,7 @@ const Dashboard = () => {
             },
             {
               label: "Confirmed",
-              data: [35, 40, 45],
+              data: [45, 60, 75],
               fill: true,
               backgroundColor: "rgba(255, 159, 64, 0.2)",
               borderColor: "rgba(255, 159, 64, 1)",
@@ -597,14 +1017,13 @@ const Dashboard = () => {
             },
           ],
         };
-        break;
       case "1 Year":
-        newData = {
+        return {
           labels: ["Quarter 1", "Quarter 2", "Quarter 3", "Quarter 4"],
           datasets: [
             {
               label: "Accepted",
-              data: [2500, 3000, 3500, 4000],
+              data: [2400, 2500, 2600, 2700],
               fill: true,
               backgroundColor: "rgba(75, 192, 192, 0.2)",
               borderColor: "rgba(75, 192, 192, 1)",
@@ -614,7 +1033,7 @@ const Dashboard = () => {
             },
             {
               label: "Declined",
-              data: [1000, 1200, 1400, 1600],
+              data: [960, 1000, 1040, 1080],
               fill: true,
               backgroundColor: "rgba(255, 99, 132, 0.2)",
               borderColor: "rgba(255, 99, 132, 1)",
@@ -624,7 +1043,7 @@ const Dashboard = () => {
             },
             {
               label: "Pending",
-              data: [800, 1000, 1200, 1400],
+              data: [720, 750, 780, 810],
               fill: true,
               backgroundColor: "rgba(255, 205, 86, 0.2)",
               borderColor: "rgba(255, 205, 86, 1)",
@@ -634,7 +1053,7 @@ const Dashboard = () => {
             },
             {
               label: "Canceled",
-              data: [300, 350, 400, 450],
+              data: [240, 300, 360, 420],
               fill: true,
               backgroundColor: "rgba(153, 102, 255, 0.2)",
               borderColor: "rgba(153, 102, 255, 1)",
@@ -644,7 +1063,7 @@ const Dashboard = () => {
             },
             {
               label: "Completed",
-              data: [400, 450, 500, 550],
+              data: [300, 360, 420, 480],
               fill: true,
               backgroundColor: "rgba(54, 162, 235, 0.2)",
               borderColor: "rgba(54, 162, 235, 1)",
@@ -654,7 +1073,7 @@ const Dashboard = () => {
             },
             {
               label: "Confirmed",
-              data: [150, 180, 210, 240],
+              data: [180, 240, 300, 360],
               fill: true,
               backgroundColor: "rgba(255, 159, 64, 0.2)",
               borderColor: "rgba(255, 159, 64, 1)",
@@ -664,12 +1083,78 @@ const Dashboard = () => {
             },
           ],
         };
-        break;
       default:
-        break;
+        return {};
     }
+  };
 
-    setLineData(newData);
+  const summaryData = {
+    All: {
+      all: 11.233,
+      online: 223,
+      offline: 234,
+      accepted: 1368,
+      declined: 432,
+      pending: 1245,
+      canceled: 98,
+      completed: 678,
+      confirmed: 1230,
+    },
+    Today: {
+      all: 1368,
+      online: 111,
+      offline: 222,
+      accepted: 50,
+      declined: 15,
+      pending: 40,
+      canceled: 5,
+      completed: 30,
+      confirmed: 45,
+    },
+    "1 Week": {
+      all: 2340,
+      online: 123,
+      offline: 456,
+      accepted: 350,
+      declined: 105,
+      pending: 280,
+      canceled: 35,
+      completed: 210,
+      confirmed: 315,
+    },
+    "1 Month": {
+      all: 2222,
+      online: 789,
+      offline: 101,
+      accepted: 1400,
+      declined: 420,
+      pending: 1120,
+      canceled: 140,
+      completed: 840,
+      confirmed: 1260,
+    },
+    "3 Months": {
+      all: 3336,
+      online: 198,
+      offline: 675,
+      accepted: 4200,
+      declined: 1260,
+      pending: 3360,
+      canceled: 420,
+      completed: 2520,
+      confirmed: 3780,
+    },
+    "1 Year": {
+      all: 7865,
+      online: 564,
+      offline: 863,
+      accepted: 16800,
+      declined: 5040,
+      pending: 13440,
+      canceled: 1680,
+      completed: 10080,
+      confirmed: 15120,
+    },
   };
 
   useEffect(() => {
@@ -856,7 +1341,8 @@ const Dashboard = () => {
                     </h5>
                   </div>
                   <p className="summary-value font-bold text-center">
-                    {data.booking.overall.toLocaleString()}k
+                    {/* {data.booking.overall.toLocaleString()}k */}
+                    {summaryData[activeButton].all}k
                   </p>
                 </div>
 
@@ -868,7 +1354,8 @@ const Dashboard = () => {
                     </h5>
                   </div>
                   <p className="summary-value font-bold text-center">
-                    {data.booking.online.toLocaleString()}k
+                    {/* {data.booking.online.toLocaleString()}k */}
+                    {summaryData[activeButton].online}k
                   </p>
                 </div>
 
@@ -880,7 +1367,8 @@ const Dashboard = () => {
                     </h5>
                   </div>
                   <p className="summary-value font-bold text-center">
-                    {data.booking.offline.toLocaleString()}k
+                    {/* {data.booking.offline.toLocaleString()}k */}
+                    {summaryData[activeButton].offline}k
                   </p>
                 </div>
 
@@ -892,7 +1380,8 @@ const Dashboard = () => {
                     </h5>
                   </div>
                   <p className="summary-value font-bold text-center">
-                    {data.booking.accepted.toLocaleString()}k
+                    {/* {data.booking.accepted.toLocaleString()}k */}
+                    {summaryData[activeButton].accepted}k
                   </p>
                 </div>
 
@@ -904,7 +1393,8 @@ const Dashboard = () => {
                     </h5>
                   </div>
                   <p className="summary-value font-bold text-center">
-                    {data.booking.declined.toLocaleString()}k
+                    {/* {data.booking.declined.toLocaleString()}k */}
+                    {summaryData[activeButton].declined}k
                   </p>
                 </div>
 
@@ -916,7 +1406,8 @@ const Dashboard = () => {
                     </h5>
                   </div>
                   <p className="summary-value font-bold text-center">
-                    {data.booking.pending.toLocaleString()}k
+                    {/* {data.booking.pending.toLocaleString()}k */}
+                    {summaryData[activeButton].pending}k
                   </p>
                 </div>
 
@@ -928,7 +1419,8 @@ const Dashboard = () => {
                     </h5>
                   </div>
                   <p className="summary-value font-bold text-center">
-                    {data.booking.canceled.toLocaleString()}k
+                    {/* {data.booking.canceled.toLocaleString()}k */}
+                    {summaryData[activeButton].canceled}k
                   </p>
                 </div>
 
@@ -940,7 +1432,8 @@ const Dashboard = () => {
                     </h5>
                   </div>
                   <p className="summary-value font-bold text-center">
-                    {data.booking.completed.toLocaleString()}k
+                    {/* {data.booking.completed.toLocaleString()}k */}
+                    {summaryData[activeButton].completed}k
                   </p>
                 </div>
 
@@ -952,7 +1445,8 @@ const Dashboard = () => {
                     </h5>
                   </div>
                   <p className="summary-value font-bold text-center">
-                    {data.booking.confirmed.toLocaleString()}k
+                    {/* {data.booking.confirmed.toLocaleString()}k */}
+                    {summaryData[activeButton].confirmed}k
                   </p>
                 </div>
               </div>
