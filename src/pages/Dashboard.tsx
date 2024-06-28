@@ -24,6 +24,7 @@ import {
 } from "chart.js";
 import { Line } from "react-chartjs-2";
 import { ChartData, ChartOptions } from "chart.js";
+import Button from "../components/ui/Button";
 
 ChartJS.register(
   CategoryScale,
@@ -198,28 +199,79 @@ const Dashboard: React.FC = () => {
         tension: 0.4,
         cubicInterpolationMode: "monotone",
       },
+      {
+        label: "Online",
+        data: [30, 45, 50, 70, 90, 110],
+        fill: true,
+        backgroundColor: "rgba(75, 192, 192, 0.2)",
+        borderColor: "rgba(75, 192, 192, 1)",
+        borderWidth: 2,
+        tension: 0.4,
+        cubicInterpolationMode: "monotone",
+        hidden: true,
+      },
+      {
+        label: "Offline",
+        data: [50, 70, 60, 80, 100, 120],
+        fill: true,
+        backgroundColor: "rgba(153, 102, 255, 0.2)",
+        borderColor: "rgba(153, 102, 255, 1)",
+        borderWidth: 2,
+        tension: 0.4,
+        cubicInterpolationMode: "monotone",
+        hidden: true, // Initially hide Offline dataset in legend
+      },
     ],
   });
 
   const lineOptions: ChartOptions<"line"> = {
     responsive: true,
     maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        display: true,
-        position: "top",
-      },
-      tooltip: {
-        mode: "index",
-        intersect: false,
-      },
-    },
     scales: {
       x: {
-        display: true,
+        position: "bottom",
+        ticks: {
+          display: true,
+        },
       },
       y: {
-        display: true,
+        ticks: {
+          display: true,
+        },
+      },
+    },
+    plugins: {
+      legend: {
+        position: "bottom",
+        labels: {
+          usePointStyle: true,
+          padding: 20,
+        },
+      },
+      tooltip: {
+        callbacks: {
+          title: (tooltipItems) => tooltipItems[0].label,
+          label: (tooltipItem) => {
+            const index = tooltipItem.dataIndex;
+            let tooltipText = "";
+
+            tooltipItem.chart.data.datasets.forEach((dataset) => {
+              const datasetLabel = dataset.label || "";
+              const datasetValue = dataset.data[index];
+              tooltipText += `${datasetLabel}: ${datasetValue}\n`; // Separate each dataset with a new line
+            });
+
+            return tooltipText.trim();
+          },
+        },
+      },
+    },
+    elements: {
+      point: {
+        radius: 5,
+        hoverRadius: 7,
+        hitRadius: 10,
+        pointStyle: "circle",
       },
     },
   };
@@ -660,7 +712,14 @@ const Dashboard: React.FC = () => {
 
   return (
     <div className="mt-10 w-full">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="flex justify-between items-center">
+        <h1 className="font-bold text-xl">Dashboard</h1>
+        <div className="flex items-center space-x-2">
+          <Button variant={"pdf"}>Download PDF</Button>
+          <Button variant={"csv"}>Download Exel</Button>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
         {/* Users Card */}
         <div className="bg-white rounded-lg shadow-md p-6">
           <div className="flex items-center">
@@ -729,12 +788,13 @@ const Dashboard: React.FC = () => {
       {/* Line Chart Section */}
       <div className="row">
         <div className="col-lg-12">
-          <div className="rounded-lg mt-5 shadow-md w-full p-3 h-[550px] d-flex">
+          <div className="rounded-lg mt-5 shadow-md w-full p-3 h-[650px] d-flex flex-col md:flex-row">
             {/* Summary Section */}
-            <div className="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 p-3">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-[65px]">
+            <div className="w-full md:w-1/2 lg:w-1/4 p-3 mt=[80px]">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-[80px]">
+                {/* Summary items */}
                 <div className="summary-item mb-4 flex flex-col items-start">
-                  <div className="flex items-center text-center">
+                  <div className="flex items-center">
                     <span className="w-3 h-3 bg-orange-500 rounded-full mr-2"></span>
                     <h5 className="summary-title font-semibold whitespace-nowrap">
                       All Bookings
@@ -744,6 +804,7 @@ const Dashboard: React.FC = () => {
                     {data.booking.overall.toLocaleString()}k
                   </p>
                 </div>
+
                 <div className="summary-item mb-4 flex flex-col items-start">
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-teal-500 rounded-full mr-2"></span>
@@ -755,6 +816,7 @@ const Dashboard: React.FC = () => {
                     {data.booking.online.toLocaleString()}k
                   </p>
                 </div>
+
                 <div className="summary-item mb-4 flex flex-col items-start">
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-purple-500 rounded-full mr-2"></span>
@@ -766,6 +828,7 @@ const Dashboard: React.FC = () => {
                     {data.booking.offline.toLocaleString()}k
                   </p>
                 </div>
+
                 <div className="summary-item mb-4 flex flex-col items-start">
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-orange-500 rounded-full mr-2"></span>
@@ -777,6 +840,7 @@ const Dashboard: React.FC = () => {
                     {data.booking.accepted.toLocaleString()}k
                   </p>
                 </div>
+
                 <div className="summary-item mb-4 flex flex-col items-start">
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-red-500 rounded-full mr-2"></span>
@@ -788,6 +852,7 @@ const Dashboard: React.FC = () => {
                     {data.booking.declined.toLocaleString()}k
                   </p>
                 </div>
+
                 <div className="summary-item mb-4 flex flex-col items-start">
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>
@@ -799,6 +864,7 @@ const Dashboard: React.FC = () => {
                     {data.booking.pending.toLocaleString()}k
                   </p>
                 </div>
+
                 <div className="summary-item mb-4 flex flex-col items-start">
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-gray-500 rounded-full mr-2"></span>
@@ -810,6 +876,7 @@ const Dashboard: React.FC = () => {
                     {data.booking.canceled.toLocaleString()}k
                   </p>
                 </div>
+
                 <div className="summary-item mb-4 flex flex-col items-start">
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-teal-500 rounded-full mr-2"></span>
@@ -821,6 +888,7 @@ const Dashboard: React.FC = () => {
                     {data.booking.completed.toLocaleString()}k
                   </p>
                 </div>
+
                 <div className="summary-item mb-4 flex flex-col items-start">
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-pink-500 rounded-full mr-2"></span>
@@ -836,8 +904,8 @@ const Dashboard: React.FC = () => {
             </div>
 
             {/* Chart Section */}
-            <div className="flex-grow-1 p-3">
-              <div className="d-flex flex-wrap justify-content-end align-items-center mb-3">
+            <div className="w-full md:w-1/2 lg:w-3/4 p-3">
+              <div className="flex flex-wrap justify-end items-center mb-3">
                 {[
                   "All",
                   "Today",
@@ -859,45 +927,14 @@ const Dashboard: React.FC = () => {
                   </button>
                 ))}
               </div>
-              <div className="chart-container h-[90%] mb-3">
-                <Line
-                  ref={lineChartRef}
-                  data={lineData}
-                  options={{
-                    ...lineOptions,
-                    scales: {
-                      x: {
-                        position: "bottom", // Ensure x-axis labels are at the bottom
-                        ticks: {
-                          display: true, // Show x-axis labels
-                        },
-                      },
-                      y: {
-                        ticks: {
-                          display: true, // Show y-axis labels
-                        },
-                      },
-                    },
-                    plugins: {
-                      legend: {
-                        position: "bottom", // Position the legend at the bottom
-                        labels: {
-                          usePointStyle: true, // Use point style for legend items
-                        },
-                      },
-                      tooltip: {
-                        callbacks: {
-                          title: (tooltipItems) => {
-                            return tooltipItems[0].label;
-                          },
-                          label: (tooltipItem) => {
-                            return `Value: ${tooltipItem.raw}`;
-                          },
-                        },
-                      },
-                    },
-                  }}
-                />
+              <div className="chart-container">
+                <div className="w-full h-96 md:h-[550px]">
+                  <Line
+                    ref={lineChartRef}
+                    data={lineData}
+                    options={lineOptions}
+                  />
+                </div>
               </div>
             </div>
           </div>
