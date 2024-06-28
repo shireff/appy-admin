@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { jsPDF } from "jspdf";
 import "jspdf-autotable";
 import * as XLSX from "xlsx";
@@ -25,6 +27,7 @@ import {
 import { Line } from "react-chartjs-2";
 import { ChartData, ChartOptions } from "chart.js";
 import Button from "../components/ui/Button";
+import { Data, jsPDFWithAutoTable } from "../interfaces";
 
 ChartJS.register(
   CategoryScale,
@@ -37,48 +40,14 @@ ChartJS.register(
   Filler
 );
 
-interface Data {
-  users: number;
-  businesses: number;
-  booking: {
-    overall: number;
-    online: number;
-    offline: number;
-    accepted: number;
-    declined: number;
-    pending: number;
-    canceled: number;
-    completed: number;
-    confirmed: number;
-  };
-  revenue: number;
-  latestBookings: Booking[];
-  latestUsers: User[];
-  latestBusinesses: Business[];
-}
-
-interface Booking {
-  name: string;
-  booker: string;
-  createdDate: string;
-}
-
-interface User {
-  name: string;
-  email: string;
-  phoneNumber: string;
-}
-
-interface Business {
-  name: string;
-  approved: boolean;
-  createdOn: string;
-}
-
-const Dashboard: React.FC = () => {
+const Dashboard = () => {
   const [data, setData] = useState<Data>({
     users: 150,
     businesses: 50,
+    activities: 75,
+    contactForms: 20,
+    countries: 10,
+    cities: 50,
     booking: {
       overall: 225,
       online: 100,
@@ -710,13 +679,98 @@ const Dashboard: React.FC = () => {
     }
   }, [lineData]);
 
+  const downloadPDF = () => {
+    const doc = new jsPDF() as jsPDFWithAutoTable;
+    doc.text("Dashboard Data", 10, 10);
+    doc.autoTable({
+      head: [["Category", "Value"]],
+      body: [
+        ["Total Users", data.users],
+        ["Total Businesses", data.businesses],
+        ["Total Activities", data.activities],
+        ["Total Messages", data.contactForms],
+        ["Total Countries", data.countries],
+        ["Total Cities", data.cities],
+        ["Accepted Bookings", data.booking.accepted],
+        ["Declined Bookings", data.booking.declined],
+        ["Total Profit", data.booking.overall],
+      ],
+      startY: 20,
+      theme: "striped",
+      headStyles: { fillColor: [22, 160, 133] },
+      alternateRowStyles: { fillColor: [240, 240, 240] },
+    });
+    doc.save("dashboard_data.pdf");
+  };
+
+  const downloadExcel = () => {
+    const flatData = [
+      { Category: "Total Users", Value: data.users },
+      { Category: "Total Businesses", Value: data.businesses },
+      { Category: "Total Activities", Value: data.activities },
+      { Category: "Total Messages", Value: data.contactForms },
+      { Category: "Total Countries", Value: data.countries },
+      { Category: "Total Cities", Value: data.cities },
+      { Category: "Accepted Bookings", Value: data.booking.accepted },
+      { Category: "Declined Bookings", Value: data.booking.declined },
+      { Category: "Total Profit", Value: data.booking.totalProfit },
+    ];
+
+    const worksheet = XLSX.utils.json_to_sheet(flatData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Dashboard Data");
+
+    const headerStyle = {
+      font: { bold: true, color: { rgb: "FFFFFF" } },
+      fill: { fgColor: { rgb: "16A085" } },
+      border: {
+        top: { style: "thin", color: { rgb: "000000" } },
+        bottom: { style: "thin", color: { rgb: "000000" } },
+      },
+      alignment: { horizontal: "center" },
+    };
+
+    const cellStyle = {
+      border: {
+        top: { style: "thin", color: { rgb: "000000" } },
+        bottom: { style: "thin", color: { rgb: "000000" } },
+        left: { style: "thin", color: { rgb: "000000" } },
+        right: { style: "thin", color: { rgb: "000000" } },
+      },
+      alignment: { horizontal: "center" },
+    };
+
+    // Apply header style
+    worksheet["A1"].s = headerStyle;
+    worksheet["B1"].s = headerStyle;
+
+    // Apply cell styles
+    for (let i = 2; i <= flatData.length + 1; i++) {
+      worksheet[`A${i}`].s = cellStyle;
+      worksheet[`B${i}`].s = cellStyle;
+    }
+
+    worksheet["!cols"] = [{ wch: 20 }, { wch: 20 }];
+
+    const excelBuffer = XLSX.write(workbook, {
+      bookType: "xlsx",
+      type: "array",
+    });
+    const blob = new Blob([excelBuffer], { type: "application/octet-stream" });
+    saveAs(blob, "dashboard_data.xlsx");
+  };
+
   return (
     <div className="mt-10 w-full">
       <div className="flex justify-between items-center">
         <h1 className="font-bold text-xl">Dashboard</h1>
         <div className="flex items-center space-x-2">
-          <Button variant={"pdf"}>Download PDF</Button>
-          <Button variant={"csv"}>Download Exel</Button>
+          <Button onClick={downloadPDF} variant={"pdf"}>
+            Download PDF
+          </Button>
+          <Button onClick={downloadExcel} variant={"csv"}>
+            Download Exel
+          </Button>
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">

@@ -1,4 +1,6 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ReactNode } from "react";
+import { jsPDF } from "jspdf";
 
 export interface IRouteProps {
   isAllowed: boolean;
@@ -105,4 +107,53 @@ export interface ICountryData {
   createdAt: string;
   updatedAt: string;
   __v: number;
+}
+
+// ** Dashboard
+
+export interface jsPDFWithAutoTable extends jsPDF {
+  autoTable: (options: any) => void;
+}
+
+interface Booking {
+  name: string;
+  booker: string;
+  createdDate: string;
+}
+
+interface User {
+  name: string;
+  email: string;
+  phoneNumber: string;
+}
+
+interface Business {
+  name: string;
+  approved: boolean;
+  createdOn: string;
+}
+
+export interface Data {
+  users: number;
+  businesses: number;
+  activities: number;
+  contactForms: number;
+  countries: number;
+  cities: number;
+  booking: {
+    overall: number;
+    online: number;
+    offline: number;
+    accepted: number;
+    declined: number;
+    pending: number;
+    canceled: number;
+    completed: number;
+    confirmed: number;
+    totalProfit?: number;
+  };
+  revenue: number;
+  latestBookings: Booking[];
+  latestUsers: User[];
+  latestBusinesses: Business[];
 }
