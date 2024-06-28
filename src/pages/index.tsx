@@ -215,7 +215,7 @@ const HomePage = () => {
           <span className="text-[#f2751a]">{businesses.length}</span>
         </h1>
       </div>
-      <div className="flex flex-col lg:justify-between md:flex-row md:flex-wrap md:justify-center items-center mb-4">
+      <div className="flex flex-col lg:justify-between lg:items-center md:flex-row md:flex-wrap md:justify-center mb-4">
         <div className="flex flex-wrap justify-center space-x-2 mb-4 md:mb-0">
           <div className="px-4 py-2 rounded">{t("Change view to:")}</div>
           <button
@@ -237,7 +237,7 @@ const HomePage = () => {
             {t("Unapproved")}
           </button>
         </div>
-        <div className="relative w-full sm:w-full md:w-full lg:w-[50%] mt-3 md:mt-0 lg:ml-8">
+        <div className="relative w-full sm:w-full md:w-full lg:w-[50%] md:mt-0 lg:mb-6">
           <input
             type="text"
             placeholder="Search..."

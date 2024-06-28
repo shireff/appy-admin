@@ -28,6 +28,7 @@ import { Line } from "react-chartjs-2";
 import { ChartData, ChartOptions } from "chart.js";
 import Button from "../components/ui/Button";
 import { Data, jsPDFWithAutoTable } from "../interfaces";
+import { Link } from "react-router-dom";
 
 ChartJS.register(
   CategoryScale,
@@ -998,7 +999,12 @@ const Dashboard = () => {
       {/* Latest Bookings */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-3 rounded-lg shadow-md mt-5">
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-xl font-bold mb-3">Latest Bookings</h3>
+          <div className="flex justify-between items-center">
+            <h3 className="text-xl font-bold mb-3">Latest Bookings</h3>
+            <Link className="text-blue-500" to={"/"}>
+              see All
+            </Link>
+          </div>
           <ul className="divide-y divide-gray-200">
             {data.latestBookings.map((booking, index) => (
               <li key={index} className="py-3 hover:bg-gray-100 cursor-pointer">
@@ -1026,7 +1032,13 @@ const Dashboard = () => {
 
         {/* Latest Users */}
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-xl font-bold mb-3">Latest Users</h3>
+          <div className="flex justify-between items-center">
+            <h3 className="text-xl font-bold mb-3">Latest Users</h3>
+            <Link className="text-blue-500" to={"/users"}>
+              see All
+            </Link>
+          </div>
+
           <ul className="divide-y divide-gray-200">
             {data.latestUsers.map((user, index) => (
               <li key={index} className="py-3 hover:bg-gray-100 cursor-pointer">
@@ -1052,7 +1064,12 @@ const Dashboard = () => {
 
         {/* Latest Businesses */}
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-xl font-bold mb-3">Latest Businesses</h3>
+          <div className="flex justify-between items-center">
+            <h3 className="text-xl font-bold mb-3">Latest Businesses</h3>
+            <Link className="text-blue-500" to={"/"}>
+              see All
+            </Link>
+          </div>
           <ul className="divide-y divide-gray-200">
             {data.latestBusinesses.map((business, index) => (
               <li key={index} className="py-3 hover:bg-gray-100 cursor-pointer">
