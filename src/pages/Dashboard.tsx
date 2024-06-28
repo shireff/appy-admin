@@ -762,9 +762,9 @@ const Dashboard = () => {
 
   return (
     <div className="mt-10 w-full">
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center flex-wrap">
         <h1 className="font-bold text-xl">Dashboard</h1>
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-2 flex-wrap">
           <Button onClick={downloadPDF} variant={"pdf"}>
             Download PDF
           </Button>
@@ -842,7 +842,7 @@ const Dashboard = () => {
       {/* Line Chart Section */}
       <div className="row">
         <div className="col-lg-12">
-          <div className="rounded-lg mt-5 shadow-md w-full p-3 h-[650px] d-flex flex-col md:flex-row">
+          <div className="rounded-lg mt-5 shadow-md w-full p-3 h-auto d-flex flex-col md:flex-row">
             {/* Summary Section */}
             <div className="w-full md:w-1/2 lg:w-1/4 p-3 mt=[80px]">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-[80px]">
