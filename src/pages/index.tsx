@@ -261,7 +261,7 @@ const HomePage = () => {
                 variant="rectangular"
                 width="100%"
                 height="50%"
-                className="mb-4"
+                className="mb-4 p-3"
               />
               <div className="flex flex-col justify-between w-full">
                 <Skeleton variant="text" width="60%" className="mb-2" />
