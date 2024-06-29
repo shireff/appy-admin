@@ -157,3 +157,9 @@ export interface Data {
   latestUsers: User[];
   latestBusinesses: Business[];
 }
+
+export interface IDashboardLatestSection {
+  latestBookings: Booking[];
+  latestUsers: User[];
+  latestBusinesses: Business[];
+}

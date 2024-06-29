@@ -24,11 +24,12 @@ import {
   Legend,
   Filler,
 } from "chart.js";
-import { Line } from "react-chartjs-2";
 import { ChartData, ChartOptions } from "chart.js";
 import Button from "../components/ui/Button";
 import { Data, jsPDFWithAutoTable } from "../interfaces";
-import { Link } from "react-router-dom";
+import SummaryCards from "../components/dashboardComponents/DashboardSummery";
+import DashboardLatestSections from "../components/dashboardComponents/dashboardLatestSections";
+import DashboardLineChart from "../components/dashboardComponents/DashboardLineChart";
 
 ChartJS.register(
   CategoryScale,
@@ -1127,126 +1128,11 @@ const Dashboard = () => {
         <div className="col-lg-12">
           <div className="rounded-lg mt-5 shadow-md w-full p-3 h-auto d-flex flex-col md:flex-row">
             {/* Summary Section */}
-            <div className="w-full md:w-1/2 lg:w-1/4 p-3 mt=[80px]">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-[80px]">
-                <div className="summary-item mb-4 flex flex-col items-start">
-                  <div className="flex items-center">
-                    <span className="w-3 h-3 bg-orange-500 rounded-full mr-2"></span>
-                    <h5 className="summary-title font-semibold whitespace-nowrap">
-                      All Bookings
-                    </h5>
-                  </div>
-                  <p className="summary-value font-bold text-center">
-                    {/* {data.booking.overall.toLocaleString()}k */}
-                    {summaryData[activeButton].all}k
-                  </p>
-                </div>
-
-                <div className="summary-item mb-4 flex flex-col items-start">
-                  <div className="flex items-center">
-                    <span className="w-3 h-3 bg-teal-500 rounded-full mr-2"></span>
-                    <h5 className="summary-title font-semibold whitespace-nowrap">
-                      Online
-                    </h5>
-                  </div>
-                  <p className="summary-value font-bold text-center">
-                    {/* {data.booking.online.toLocaleString()}k */}
-                    {summaryData[activeButton].online}k
-                  </p>
-                </div>
-
-                <div className="summary-item mb-4 flex flex-col items-start">
-                  <div className="flex items-center">
-                    <span className="w-3 h-3 bg-purple-500 rounded-full mr-2"></span>
-                    <h5 className="summary-title font-semibold whitespace-nowrap">
-                      Offline
-                    </h5>
-                  </div>
-                  <p className="summary-value font-bold text-center">
-                    {/* {data.booking.offline.toLocaleString()}k */}
-                    {summaryData[activeButton].offline}k
-                  </p>
-                </div>
-
-                <div className="summary-item mb-4 flex flex-col items-start">
-                  <div className="flex items-center">
-                    <span className="w-3 h-3 bg-orange-500 rounded-full mr-2"></span>
-                    <h5 className="summary-title font-semibold whitespace-nowrap">
-                      Accepted
-                    </h5>
-                  </div>
-                  <p className="summary-value font-bold text-center">
-                    {/* {data.booking.accepted.toLocaleString()}k */}
-                    {summaryData[activeButton].accepted}k
-                  </p>
-                </div>
-
-                <div className="summary-item mb-4 flex flex-col items-start">
-                  <div className="flex items-center">
-                    <span className="w-3 h-3 bg-red-500 rounded-full mr-2"></span>
-                    <h5 className="summary-title font-semibold whitespace-nowrap">
-                      Declined
-                    </h5>
-                  </div>
-                  <p className="summary-value font-bold text-center">
-                    {/* {data.booking.declined.toLocaleString()}k */}
-                    {summaryData[activeButton].declined}k
-                  </p>
-                </div>
-
-                <div className="summary-item mb-4 flex flex-col items-start">
-                  <div className="flex items-center">
-                    <span className="w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>
-                    <h5 className="summary-title font-semibold whitespace-nowrap">
-                      Pending
-                    </h5>
-                  </div>
-                  <p className="summary-value font-bold text-center">
-                    {/* {data.booking.pending.toLocaleString()}k */}
-                    {summaryData[activeButton].pending}k
-                  </p>
-                </div>
-
-                <div className="summary-item mb-4 flex flex-col items-start">
-                  <div className="flex items-center">
-                    <span className="w-3 h-3 bg-gray-500 rounded-full mr-2"></span>
-                    <h5 className="summary-title font-semibold whitespace-nowrap">
-                      Canceled
-                    </h5>
-                  </div>
-                  <p className="summary-value font-bold text-center">
-                    {/* {data.booking.canceled.toLocaleString()}k */}
-                    {summaryData[activeButton].canceled}k
-                  </p>
-                </div>
-
-                <div className="summary-item mb-4 flex flex-col items-start">
-                  <div className="flex items-center">
-                    <span className="w-3 h-3 bg-teal-500 rounded-full mr-2"></span>
-                    <h5 className="summary-title font-semibold whitespace-nowrap">
-                      Completed
-                    </h5>
-                  </div>
-                  <p className="summary-value font-bold text-center">
-                    {/* {data.booking.completed.toLocaleString()}k */}
-                    {summaryData[activeButton].completed}k
-                  </p>
-                </div>
-
-                <div className="summary-item mb-4 flex flex-col items-start">
-                  <div className="flex items-center">
-                    <span className="w-3 h-3 bg-pink-500 rounded-full mr-2"></span>
-                    <h5 className="summary-title font-semibold whitespace-nowrap">
-                      Confirmed
-                    </h5>
-                  </div>
-                  <p className="summary-value font-bold text-center">
-                    {/* {data.booking.confirmed.toLocaleString()}k */}
-                    {summaryData[activeButton].confirmed}k
-                  </p>
-                </div>
-              </div>
-            </div>
+            <SummaryCards
+              data={data}
+              summaryData={summaryData[activeButton]}
+              activeButton={activeButton}
+            />
 
             {/* Chart Section */}
             <div className="w-full md:w-1/2 lg:w-3/4 p-3">
@@ -1272,118 +1158,18 @@ const Dashboard = () => {
                   </button>
                 ))}
               </div>
-              <div className="chart-container">
-                <div className="w-full h-96 md:h-[550px]">
-                  <Line
-                    ref={lineChartRef}
-                    data={lineData}
-                    options={lineOptions}
-                  />
-                </div>
-              </div>
+              <DashboardLineChart
+                lineData={lineData}
+                lineOptions={lineOptions}
+              />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Latest Bookings */}
+      {/* Latest Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-3 rounded-lg shadow-md mt-5">
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <div className="flex justify-between items-center">
-            <h3 className="text-xl font-bold mb-3">Latest Bookings</h3>
-            <Link className="text-blue-500" to={"/"}>
-              see All
-            </Link>
-          </div>
-          <ul className="divide-y divide-gray-200">
-            {data.latestBookings.map((booking, index) => (
-              <li key={index} className="py-3 hover:bg-gray-100 cursor-pointer">
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 rounded-full bg-gray-200 mr-3">
-                      {/* Profile picture placeholder */}
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-gray-800">
-                        {booking.name}
-                      </p>
-                      <p className="text-xs text-gray-600">{`Booker: ${booking.booker}`}</p>
-                      <p className="text-xs text-gray-600">{`Created Date: ${booking.createdDate}`}</p>
-                    </div>
-                  </div>
-                  <div className="text-xs text-green-500 font-semibold">
-                    Paid
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Latest Users */}
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <div className="flex justify-between items-center">
-            <h3 className="text-xl font-bold mb-3">Latest Users</h3>
-            <Link className="text-blue-500" to={"/users"}>
-              see All
-            </Link>
-          </div>
-
-          <ul className="divide-y divide-gray-200">
-            {data.latestUsers.map((user, index) => (
-              <li key={index} className="py-3 hover:bg-gray-100 cursor-pointer">
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 rounded-full bg-gray-200 mr-3"></div>
-                    <div>
-                      <p className="text-sm font-semibold text-gray-800">
-                        {user.name}
-                      </p>
-                      <p className="text-xs text-gray-600">{`Email: ${user.email}`}</p>
-                      <p className="text-xs text-gray-600">{`Phone: ${user.phoneNumber}`}</p>
-                    </div>
-                  </div>
-                  <div className="text-xs text-green-500 font-semibold">
-                    Active
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Latest Businesses */}
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <div className="flex justify-between items-center">
-            <h3 className="text-xl font-bold mb-3">Latest Businesses</h3>
-            <Link className="text-blue-500" to={"/"}>
-              see All
-            </Link>
-          </div>
-          <ul className="divide-y divide-gray-200">
-            {data.latestBusinesses.map((business, index) => (
-              <li key={index} className="py-3 hover:bg-gray-100 cursor-pointer">
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 rounded-full bg-gray-200 mr-3">
-                      {/* Profile picture placeholder */}
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-gray-800">
-                        {business.name}
-                      </p>
-                      <p className="text-xs text-gray-600">{`Owner: ${business.name}`}</p>
-                      <p className="text-xs text-gray-600">{`Created Date: ${business.createdOn}`}</p>
-                    </div>
-                  </div>
-                  <div className="text-xs text-green-500 font-semibold">
-                    Verified
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <DashboardLatestSections data={data} />
       </div>
     </div>
   );
