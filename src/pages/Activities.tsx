@@ -24,24 +24,24 @@ const Activities = () => {
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  // ** Add Activity
-  const [activityNameEn, setActivityNameEn] = useState("");
-  const [activityNamePl, setActivityNamePl] = useState("");
   const [image, setImage] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [isAddedNew, setIsAddedNew] = useState(false);
-  const [isComingSoon, setIsComingSoon] = useState(false);
-  const [isStarred, setIsStarred] = useState(false);
-  const [labelNameSingularEn, setLabelNameSingularEn] = useState("");
-  const [labelNameSingularPl, setLabelNameSingularPl] = useState("");
-  const [labelNamePluralEn, setLabelNamePluralEn] = useState("");
-  const [labelNamePluralPl, setLabelNamePluralPl] = useState("");
+  const [imagePreview, setImagePreview] = useState<string>("");
+  const [activityNameEn, setActivityNameEn] = useState<string>("");
+  const [activityNamePl, setActivityNamePl] = useState<string>("");
+  const [isStarred, setIsStarred] = useState<boolean>(false);
+  const [isAddedNew, setIsAddedNew] = useState<boolean>(false);
+  const [isComingSoon, setIsComingSoon] = useState<boolean>(false);
+  const [labelNameSingularEn, setLabelNameSingularEn] = useState<string>("");
+  const [labelNameSingularPl, setLabelNameSingularPl] = useState<string>("");
+  const [labelNamePluralEn, setLabelNamePluralEn] = useState<string>("");
+  const [labelNamePluralPl, setLabelNamePluralPl] = useState<string>("");
   const { t } = useTranslation();
   const { ref, inView } = useInView({
     triggerOnce: true,
     threshold: 0.1,
   });
   const accessToken = getCookie("accessToken");
+
   useEffect(() => {
     const fetchActivitiesData = async () => {
       try {
@@ -50,7 +50,6 @@ const Activities = () => {
             Authorization: `Bearer ${accessToken}`,
           },
         });
-        console.log(data);
         if (status === 200) {
           setActivitiey(data.data);
         }
@@ -89,80 +88,11 @@ const Activities = () => {
   const handleEditSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsEditModalOpen(false);
-
-    // if (!selectedActivity) return;
-
-    // let imageUrl = selectedActivity.logoPictureUrl;
-
-    // if (image) {
-    //   const formData = new FormData();
-    //   formData.append("image", image);
-
-    //   try {
-    //     const response = await axiosInstance.post("/api/upload", formData, {
-    //       headers: {
-    //         Authorization: `Bearer ${accessToken}`,
-    //         "Content-Type": "multipart/form-data",
-    //       },
-    //     });
-    //     imageUrl = response.data.imageUrl;
-    //   } catch (error) {
-    //     console.error("Error uploading image:", error);
-    //   }
-    // }
-
-    // const updatedActivity = {
-    //   ...selectedActivity,
-    //   localizedName: {
-    //     en: (e.target as HTMLFormElement).activityNameEn.value,
-    //     pl: (e.target as HTMLFormElement).activityNamePl.value,
-    //   },
-    //   logoPictureUrl: imageUrl,
-    // };
-
-    // try {
-    //   await axiosInstance.put(
-    //     `${API.ACTIVITIES}/${selectedActivity._id}`,
-    //     updatedActivity,
-    //     {
-    //       headers: {
-    //         Authorization: `Bearer ${accessToken}`,
-    //       },
-    //     }
-    //   );
-    //   setActivitiey((prevActivities) =>
-    //     prevActivities.map((activity) =>
-    //       activity._id === selectedActivity._id ? updatedActivity : activity
-    //     )
-    //   );
-    // } catch (error) {
-    //   console.error("Error updating activity:", error);
-    // } finally {
-    //   setIsEditModalOpen(false);
-    // }
   };
 
   const handleDeleteSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsDeleteModalOpen(false);
-    // try {
-    //   const response = await axiosInstance.delete(
-    //     `/activities/${selectedActivity?._id}`
-    //   );
-    //   if (response.status === 200) {
-    //     console.log("Activity deleted:", selectedActivity);
-    //     setIsDeleteModalOpen(false);
-    //     setActivitiey((prev) =>
-    //       prev.filter((activity) => activity._id !== selectedActivity?._id)
-    //     );
-    //   } else {
-    //     console.error("Failed to delete activity");
-    //   }
-    // } catch (error) {
-    //   console.error("Error deleting activity:", error);
-    // } finally {
-    //   setIsDeleteModalOpen(false);
-    // }
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -285,7 +215,6 @@ const Activities = () => {
       }
 
       const newActivity = await addActivity(payload, accessToken, source);
-      console.log("New activity:", newActivity);
 
       if (
         newActivity &&
@@ -315,116 +244,15 @@ const Activities = () => {
         console.error("Error message:", error.message);
       }
     } finally {
-      setIsEditModalOpen(false);
+      setIsEditModalOpen(true);
     }
   };
-  // const handleAddSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  //   e.preventDefault();
-
-  //   if (!image) {
-  //     console.error("No image selected");
-  //     return;
-  //   }
-  //   const source = axios.CancelToken.source();
-  //   try {
-  //     // Step 1: Get the pre-signed URL
-  //     const filename = image.name;
-  //     const { status, data } = await axiosInstance.get(
-  //       `${API.ACTIVITY_PRESIGNED_URL}?filename=${filename}`,
-  //       {
-  //         headers: {
-  //           Authorization: `Bearer ${accessToken}`,
-  //         },
-  //         cancelToken: source.token,
-  //       }
-  //     );
-  //     if (status !== 200) {
-  //       throw new Error("Failed to get pre-signed URL");
-  //     }
-  //     // Step 3: Prepare the payload
-  //     const payload = {
-  //       localizedName: {
-  //         en: activityNameEn,
-  //         pl: activityNamePl,
-  //       },
-  //       logoPictureUrl: data.payload.data.cloudFrontUrl,
-  //       isStarred,
-  //       isAddedNew,
-  //       isComingSoon,
-  //       labelNameSingular: {
-  //         en: labelNameSingularEn,
-  //         pl: labelNameSingularPl,
-  //       },
-  //       labelNamePlural: {
-  //         en: labelNamePluralEn,
-  //         pl: labelNamePluralPl,
-  //       },
-  //     };
-
-  //     // Step 4: Check if the data already exists
-  //     const checkResponse = await axiosInstance.get(
-  //       `${API.ACTIVITIES}?nameEn=${activityNameEn}&namePl=${activityNamePl}`,
-  //       {
-  //         headers: {
-  //           Authorization: `Bearer ${accessToken}`,
-  //         },
-  //         cancelToken: source.token,
-  //       }
-  //     );
-
-  //     console.log("Check response:", checkResponse.data);
-
-  //     if (checkResponse.data.exists) {
-  //       source.cancel("Activity already exists");
-  //       toast.error("Activity already exists!");
-  //       return;
-  //     }
-
-  //     // Step 5: Send the payload to the main endpoint
-  //     const response = await axiosInstance.post(
-  //       `${API.ADD_ACTIVITY}`,
-  //       payload,
-  //       {
-  //         headers: {
-  //           Authorization: `Bearer ${accessToken}`,
-  //           "Content-Type": "application/json",
-  //         },
-  //         cancelToken: source.token,
-  //       }
-  //     );
-  //     console.log(response);
-  //     if (response.status === 201) {
-  //       setActivitiey((prevActivities) => [...prevActivities, response.data]);
-  //       toast.success("Activity added successfully!");
-  //     }
-  //   } catch (error) {
-  //     console.error("Error adding activity:", error);
-  //     if (axios.isCancel(error)) {
-  //       console.log("Request canceled:", error.message);
-  //     } else if (error.response) {
-  //       console.error("Error response:", error.response.data);
-  //       console.error("Error status:", error.response.status);
-  //       console.error("Error headers:", error.response.headers);
-
-  //       // Check for specific error indicating activity already exists
-  //       if (error.response.data.event === "ACTIVITY_NAME_EXIST") {
-  //         toast.error("Activity already exists!");
-  //       }
-  //     } else if (error.request) {
-  //       console.error("Error request:", error.request);
-  //     } else {
-  //       console.error("Error message:", error.message);
-  //     }
-  //   } finally {
-  //     setIsEditModalOpen(false);
-  //   }
-  // };
 
   const skeletonCount = activitiey.length || 15;
   return (
     <>
       <div className="p-4">
-        <div className="flex justify-between items-center mb-4">
+        <div className="flex flex-wrap justify-between items-center mb-4">
           <h1 className="text-2xl font-bold text-orange-600">Activities</h1>
           <Button
             className="bg-orange-600 text-white px-4 py-2 rounded"
