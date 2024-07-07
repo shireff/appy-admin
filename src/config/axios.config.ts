@@ -23,6 +23,7 @@ const instance: AxiosInstance = axios.create({
     Authorization: `Bearer ${getLocalAccessToken()}`,
     "Content-Type": "application/json",
   },
+  
 });
 
 instance.interceptors.request.use(
