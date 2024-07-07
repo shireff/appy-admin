@@ -14,9 +14,9 @@ import {
 } from "@mui/material";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import Modal from "../components/ui/Modal"; // Assuming you have a Modal component
-import Button from "../components/ui/Button"; // Assuming you have a Button component
-import CityCard from "../components/ui/CityCard"; // Assuming you have a CityCard component
+import Modal from "../components/ui/Modal";
+import Button from "../components/ui/Button";
+import CityCard from "../components/ui/CityCard";
 import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 
 interface CityData {
@@ -106,7 +106,7 @@ const City = () => {
     try {
       const res = await axiosInstance.post(API.NEW_CITIES, newCity);
       if (res.status === 201) {
-        setCityData([...cityData, res.data.data]); // Ensure you're accessing the correct data structure
+        setCityData([...cityData, res.data.data]);
         toast.success("City added successfully!");
         setIsAddModalOpen(false);
       } else {

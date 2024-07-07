@@ -22,7 +22,6 @@ const HomePage = () => {
   const [selectedImages, setSelectedImages] = useState<{ src: string }[]>([]);
   const [openModal, setIsOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
-  // const [modalContent, setModalContent] = useState<string>("");
   // ** Modals
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -81,52 +80,6 @@ const HomePage = () => {
   const handleBusinessEditSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsEditModalOpen(false);
-
-    // if (!selectedBusiness) return;
-
-    // const formData = new FormData();
-    // formData.append("name", selectedBusiness.name);
-    // formData.append(
-    //   "serviceProviderBranchName",
-    //   selectedBusiness.serviceProviderBranch.name
-    // );
-    // formData.append(
-    //   "createdAt",
-    //   selectedBusiness.serviceProviderBranch.createdAt
-    // );
-    // formData.append("bookingsCount", selectedBusiness.bookingsCount.toString());
-    // formData.append("claimed", selectedBusiness.claimed.toString());
-    // formData.append("isApproved", selectedBusiness.isApproved.toString());
-    // formData.append("isRecommended", selectedBusiness.isRecommended.toString());
-    // formData.append(
-    //   "activitiesCount",
-    //   selectedBusiness.serviceProviderBranchActivitiesCount.toString()
-    // );
-    // if (selectedBusiness.image) {
-    //   selectedBusiness.image.forEach((image, index) => {
-    //     formData.append(`images[${index}]`, image);
-    //   });
-    // }
-
-    // try {
-    //   const response = await axiosInstance.put(
-    //     `/api/businesses/${selectedBusiness._id}`,
-    //     formData,
-    //     {
-    //       headers: {
-    //         "Content-Type": "multipart/form-data",
-    //       },
-    //     }
-    //   );
-    //   if (response.status === 200) {
-    //     console.log("Business updated successfully");
-    //     setIsEditModalOpen(false);
-    //   }
-    // } catch (error) {
-    //   console.error("Error updating business:", error);
-    // } finally {
-    //   setIsEditModalOpen(false);
-    // }
   };
 
   const handleImagesChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -141,22 +94,6 @@ const HomePage = () => {
   const handleBusinessDeleteSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsDeleteModalOpen(false);
-    // if (!selectedBusiness) return;
-
-    // try {
-    //   // Replace with your API endpoint
-    //   const response = await axiosInstance.delete(
-    //     `/api/businesses/${selectedBusiness._id}`
-    //   );
-    //   if (response.status === 200) {
-    //     console.log("Business deleted successfully");
-    //     setIsDeleteModalOpen(false);
-    //   }
-    // } catch (error) {
-    //   console.error("Error deleting business:", error);
-    // } finally {
-    //   setIsDeleteModalOpen(false);
-    // }
   };
 
   useEffect(() => {
