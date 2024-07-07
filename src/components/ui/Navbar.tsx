@@ -138,7 +138,6 @@ const Navbar = () => {
                   </option>
                 </select>
               </li>
-
               <li>
                 <NavLink
                   onClick={closeMenu}
@@ -207,6 +206,16 @@ const Navbar = () => {
                   aria-current="page"
                 >
                   {t("Dashboard")}
+                </NavLink>
+              </li>{" "}
+              <li>
+                <NavLink
+                  onClick={closeMenu}
+                  to="env"
+                  className={NavClass}
+                  aria-current="page"
+                >
+                  {t("Env")}
                 </NavLink>
               </li>
             </ul>

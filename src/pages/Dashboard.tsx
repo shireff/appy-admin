@@ -28,7 +28,7 @@ import { ChartData, ChartOptions } from "chart.js";
 import Button from "../components/ui/Button";
 import { Data, jsPDFWithAutoTable } from "../interfaces";
 import SummaryCards from "../components/dashboardComponents/DashboardSummery";
-import DashboardLatestSections from "../components/dashboardComponents/dashboardLatestSections";
+import DashboardLatestSections from "../components/dashboardComponents/DashboardLatestSections";
 import DashboardLineChart from "../components/dashboardComponents/DashboardLineChart";
 
 ChartJS.register(

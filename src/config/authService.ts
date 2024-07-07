@@ -117,6 +117,7 @@ const login = async (obj: unknown) => {
   }
   return data;
 };
+const token = import.meta.env.VITE_VERCEL_SECRET;
 
 export default {
   decodeToken,
@@ -126,4 +127,5 @@ export default {
   logout,
   login,
   getToken,
+  token
 };

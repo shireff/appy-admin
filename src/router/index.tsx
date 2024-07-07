@@ -16,6 +16,7 @@ import axiosInstance from "./../config/axios.config";
 import { API } from "../endpoints/EndPoints";
 import { getCookie } from "./../hooks/useGetCookie";
 import { setCookie } from "./../hooks/useSetCookie";
+import Env from "../pages/Env";
 
 const AppRoutes = () => {
   const navigate = useNavigate();
@@ -58,6 +59,7 @@ const AppRoutes = () => {
         <Route path="/country" element={<Country />} />
         <Route path="/city" element={<City />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/env" element={<Env />} />
         <Route path="login" element={<Login />} />
       </Route>
     </Routes>

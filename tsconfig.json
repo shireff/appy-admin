@@ -25,6 +25,7 @@
   "include": [
     "src/**/*.ts",
     "src/**/*.d.ts",
+    "src/vite-env.d.ts",
     "custom.d.ts",
     "src/context/context.tsx"
   ],
