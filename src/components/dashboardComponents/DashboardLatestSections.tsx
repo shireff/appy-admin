@@ -12,7 +12,7 @@ const DashboardLatestSections: React.FC<DashboardLatestSectionsProps> = memo(
       <>
         {/* Latest Bookings */}
         <div className="bg-white rounded-lg shadow-md p-6">
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between ">
             <h3 className="text-xl font-bold mb-3">Latest Bookings</h3>
             <Link className="text-blue-500" to={"/"}>
               see All

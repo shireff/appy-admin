@@ -35,8 +35,8 @@ const SummaryCards: React.FC<SummaryCardsProps> = memo(
     };
 
     return (
-      <div className="w-full md:w-1/2 lg:w-1/4 p-3 mt=[80px]">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-[80px]">
+      <div className="w-full md:w-1/2 lg:w-1/4 p-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="summary-item mb-4 flex flex-col items-start">
             <div className="flex items-center">
               <span className="w-3 h-3 bg-orange-500 rounded-full mr-2"></span>

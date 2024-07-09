@@ -1,0 +1,101 @@
+{
+    "users": 150,
+    "businesses": 50,
+    "activities": 75,
+    "contactForms": 20,
+    "countries": 10,
+    "cities": 50,
+    "booking": {
+        "overall": 225,
+        "online": 100,
+        "offline": 125,
+        "accepted": 120,
+        "declined": 30,
+        "pending": 20,
+        "canceled": 10,
+        "completed": 40,
+        "confirmed": 15
+    },
+    "revenue": 500000,
+    "latestBookings": [
+        {
+            "name": "Booking1",
+            "booker": "John Doe",
+            "createdDate": "2024-06-27"
+        },
+        {
+            "name": "Booking2",
+            "booker": "Jane Smith",
+            "createdDate": "2024-06-26"
+        },
+        {
+            "name": "Booking3",
+            "booker": "Michael Brown",
+            "createdDate": "2024-06-25"
+        },
+        {
+            "name": "Booking4",
+            "booker": "Emily Johnson",
+            "createdDate": "2024-06-24"
+        },
+        {
+            "name": "Booking5",
+            "booker": "David Lee",
+            "createdDate": "2024-06-23"
+        }
+    ],
+    "latestUsers": [
+        {
+            "name": "User1",
+            "email": "user1@example.com",
+            "phoneNumber": "123-456-7890"
+        },
+        {
+            "name": "User2",
+            "email": "user2@example.com",
+            "phoneNumber": "234-567-8901"
+        },
+        {
+            "name": "User3",
+            "email": "user3@example.com",
+            "phoneNumber": "345-678-9012"
+        },
+        {
+            "name": "User4",
+            "email": "user4@example.com",
+            "phoneNumber": "456-789-0123"
+        },
+        {
+            "name": "User5",
+            "email": "user5@example.com",
+            "phoneNumber": "567-890-1234"
+        }
+    ],
+    "latestBusinesses": [
+        {
+            "name": "Business1",
+            "approved": true,
+            "createdOn": "2024-06-22"
+        },
+        {
+            "name": "Business2",
+            "approved": true,
+            "createdOn": "2024-06-21"
+        },
+        {
+            "name": "Business3",
+            "approved": false,
+            "createdOn": "2024-06-20"
+        },
+        {
+            "name": "Business4",
+            "approved": true,
+            "createdOn": "2024-06-19"
+        },
+        {
+            "name": "Business5",
+            "approved": false,
+            "createdOn": "2024-06-18"
+        }
+    ]
+}
